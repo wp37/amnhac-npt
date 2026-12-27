@@ -536,11 +536,113 @@ window.MusicNotation = (() => {
     `;
   }
 
+  // =========================================================================
+  // CHUẨN HÓA KÍ HIỆU NHẠC LÝ TRONG VĂN BẢN (Không ghi 4/4, 2/4 có gạch chéo)
+  // =========================================================================
+  const MUSIC_SYM_RE = /(\b(?:2\/4|3\/4|4\/4|3\/8|6\/8)\b|:\|\|)/g;
+  const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'SVG', 'INPUT', 'TEXTAREA', 'CODE', 'PRE', 'OPTION']);
+
+  function createTimeSigNode(top, bot) {
+    const wrap = document.createElement('span');
+    wrap.className = 'm-ts';
+    wrap.setAttribute('aria-label', `nhịp ${top} ${bot}`);
+    wrap.title = `Nhịp ${top} ${bot}`;
+    const t = document.createElement('span');
+    t.textContent = top;
+    const b = document.createElement('span');
+    b.textContent = bot;
+    wrap.appendChild(t);
+    wrap.appendChild(b);
+    return wrap;
+  }
+
+  function createRepeatSignNode() {
+    const wrap = document.createElement('span');
+    wrap.className = 'm-repeat';
+    wrap.setAttribute('aria-label', 'dấu nhắc lại');
+    wrap.title = 'Dấu nhắc lại';
+    wrap.innerHTML = `<svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><circle cx="3.5" cy="6.5" r="1.6" fill="currentColor"/><circle cx="3.5" cy="11.5" r="1.6" fill="currentColor"/><line x1="9" y1="2" x2="9" y2="16" stroke="currentColor" stroke-width="1.5"/><line x1="14" y1="2" x2="14" y2="16" stroke="currentColor" stroke-width="3.4"/></svg>`;
+    return wrap;
+  }
+
+  function upgradeMusicSymbols(root) {
+    if (typeof document === 'undefined' || !root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || !MUSIC_SYM_RE.test(node.nodeValue)) {
+          MUSIC_SYM_RE.lastIndex = 0;
+          return NodeFilter.FILTER_REJECT;
+        }
+        MUSIC_SYM_RE.lastIndex = 0;
+        let p = node.parentNode;
+        while (p && p !== root) {
+          if (SKIP_TAGS.has(p.tagName) || p.classList?.contains('m-ts') || p.classList?.contains('m-repeat')) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          p = p.parentNode;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    const targets = [];
+    let cur;
+    while ((cur = walker.nextNode())) targets.push(cur);
+
+    targets.forEach(textNode => {
+      const text = textNode.nodeValue;
+      MUSIC_SYM_RE.lastIndex = 0;
+      let lastIdx = 0;
+      let match;
+      const frag = document.createDocumentFragment();
+      while ((match = MUSIC_SYM_RE.exec(text)) !== null) {
+        if (match.index > lastIdx) {
+          frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+        }
+        const token = match[0];
+        if (token === ':||') {
+          frag.appendChild(createRepeatSignNode());
+        } else {
+          const [top, bot] = token.split('/');
+          frag.appendChild(createTimeSigNode(top, bot));
+        }
+        lastIdx = match.index + token.length;
+      }
+      if (lastIdx < text.length) {
+        frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+      }
+      textNode.parentNode?.replaceChild(frag, textNode);
+    });
+  }
+
+  if (typeof document !== 'undefined' && typeof MutationObserver !== 'undefined') {
+    let scheduled = false;
+    const scheduleUpgrade = () => {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(() => {
+        scheduled = false;
+        upgradeMusicSymbols(document.body);
+      });
+    };
+    const startObserver = () => {
+      upgradeMusicSymbols(document.body);
+      const observer = new MutationObserver(scheduleUpgrade);
+      observer.observe(document.body, { childList: true, subtree: true });
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', startObserver);
+    } else {
+      startObserver();
+    }
+  }
+
   return {
     renderStaffSVG,
     renderRecorderSVG,
     renderMiniKeyboardSVG,
     renderConductingSVG,
+    upgradeMusicSymbols,
     RECORDER_FINGERINGS,
     NOTE_VI,
     formatViLabel,
