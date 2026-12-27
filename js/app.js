@@ -97,8 +97,9 @@
             <p>${meta.description}</p>
           </div>
           <div class="hero-quick-actions">
-            <button type="button" class="hero-cta-btn solid js-hero-lab">🎹 Mở Phòng Lab Nhạc Cụ</button>
-            ${state.grade === 6 ? `<button type="button" class="hero-cta-btn js-hero-c1">▶ Học ngay Chủ đề 1</button>` : ''}
+            <button type="button" class="hero-cta-btn solid js-hero-fc">🃏 Flashcard 3D Lớp ${state.grade}</button>
+            <button type="button" class="hero-cta-btn js-hero-quiz">📝 Quiz Lớp ${state.grade}</button>
+            <button type="button" class="hero-cta-btn js-hero-lab">🎹 Phòng Lab</button>
           </div>
         </div>
       </section>
@@ -139,8 +140,9 @@
       </section>
     `;
 
+    mainEl.querySelector('.js-hero-fc')?.addEventListener('click', () => openFlashcards(state.grade));
+    mainEl.querySelector('.js-hero-quiz')?.addEventListener('click', () => openGradeQuiz(state.grade));
     mainEl.querySelector('.js-hero-lab')?.addEventListener('click', () => openLab('piano'));
-    mainEl.querySelector('.js-hero-c1')?.addEventListener('click', () => openUnit('g6-c01'));
     mainEl.querySelectorAll('.js-toggle-t2').forEach(el => {
       el.addEventListener('click', () => { term2Expanded = !term2Expanded; renderGridView(); });
     });
@@ -242,6 +244,161 @@
     activeLabTab = tab;
     Studio.renderFullLab(mainEl, registerCleanup, tab);
     mainEl.querySelector('.js-lab-back')?.addEventListener('click', renderGridView);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // =========================================================================
+  // VIEW 2B: FLASHCARD 3D THUẬT NGỮ & NỐT NHẠC (Lớp 6 - 7 - 8 - 9)
+  // =========================================================================
+  function openFlashcards(grade = state.grade) {
+    runCleanup();
+    viewMode = 'flashcards';
+    const deck = Curriculum.flashcardsByGrade[grade] || [];
+    let idx = 0;
+    let flipped = false;
+
+    function renderDeck() {
+      const card = deck[idx];
+      mainEl.innerHTML = `
+        <div class="breadcrumb-bar">
+          <button type="button" class="back-btn js-fc-back">← Danh sách Chủ đề Lớp ${grade}</button>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="term-count">🃏 Flashcard 3D · Âm Nhạc ${grade} (KNTT)</span>
+            <button type="button" class="btn-enter js-go-quiz">📝 Làm Quiz Lớp ${grade} ›</button>
+          </div>
+        </div>
+        <div class="lesson-stage">
+          <div class="fc-shell">
+            <div class="fc-progress-row">
+              <span>Thẻ ${idx + 1} / ${deck.length}</span>
+              <span>Chạm vào thẻ để lật mặt sau</span>
+            </div>
+            <div class="fc-scene js-fc-scene">
+              <div class="fc-card ${flipped ? 'flipped' : ''}">
+                <div class="fc-face fc-front">
+                  <span class="fc-tag">${card.tag}</span>
+                  <h2 class="fc-term">${card.term}</h2>
+                  <div class="fc-symbol">${card.symbol}</div>
+                  <span class="fc-hint">👆 Bấm vào thẻ để xem giải thích &amp; ví dụ</span>
+                </div>
+                <div class="fc-face fc-back">
+                  <span class="fc-tag">Kiến thức trọng tâm</span>
+                  <p class="fc-meaning">${card.meaning}</p>
+                  <div class="fc-example">💡 ${card.example}</div>
+                </div>
+              </div>
+            </div>
+            <div class="fc-controls">
+              <button type="button" class="btn-ghost js-fc-prev" style="flex:0 0 auto;">← Thẻ trước</button>
+              <button type="button" class="btn-primary js-fc-sound" style="flex:0 0 auto;">🔊 Nghe âm thanh mẫu</button>
+              <button type="button" class="btn-ghost js-fc-next" style="flex:0 0 auto;">Thẻ tiếp (+10 XP) →</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      mainEl.querySelector('.js-fc-back').addEventListener('click', renderGridView);
+      mainEl.querySelector('.js-go-quiz').addEventListener('click', () => openGradeQuiz(grade));
+      mainEl.querySelector('.js-fc-scene').addEventListener('click', () => {
+        flipped = !flipped;
+        renderDeck();
+      });
+      mainEl.querySelector('.js-fc-sound').addEventListener('click', () => {
+        if (card.sound?.length) {
+          Audio.playSequence(card.sound.map(n => ({ note: n, beats: 0.7 })), 110, 'piano');
+        }
+      });
+      mainEl.querySelector('.js-fc-prev').addEventListener('click', () => {
+        idx = (idx - 1 + deck.length) % deck.length;
+        flipped = false;
+        renderDeck();
+      });
+      mainEl.querySelector('.js-fc-next').addEventListener('click', () => {
+        addXp(10);
+        idx = (idx + 1) % deck.length;
+        flipped = false;
+        renderDeck();
+      });
+    }
+
+    renderDeck();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // =========================================================================
+  // VIEW 2C: QUIZ TRẮC NGHIỆM TỔNG HỢP THEO KHỐI (Lớp 6 - 7 - 8 - 9)
+  // =========================================================================
+  function openGradeQuiz(grade = state.grade) {
+    runCleanup();
+    viewMode = 'quiz';
+    const questions = Curriculum.quizzesByGrade[grade] || [];
+    const picked = {};
+
+    mainEl.innerHTML = `
+      <div class="breadcrumb-bar">
+        <button type="button" class="back-btn js-qz-back">← Danh sách Chủ đề Lớp ${grade}</button>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span class="term-count">📝 Trắc Nghiệm Âm Nhạc ${grade} (KNTT · PL3)</span>
+          <button type="button" class="btn-lab-mini js-go-fc">🃏 Ôn Flashcard 3D</button>
+        </div>
+      </div>
+      <div class="lesson-stage">
+        <span class="stage-kicker">Đánh giá năng lực · Lớp ${grade}</span>
+        <h2 class="stage-title">Trắc Nghiệm Trọng Tâm Âm Nhạc ${grade} (KNTT)</h2>
+        <p class="stage-lead">Chọn đáp án đúng nhất cho ${questions.length} câu hỏi chuẩn SGK Kết nối tri thức rồi bấm <strong>Chấm điểm &amp; Nhận Sao</strong>.</p>
+        <div>
+          ${questions.map((item, qi) => `
+            <div class="quiz-item">
+              <p class="quiz-q">Câu ${qi + 1}: ${item.q}</p>
+              <div class="quiz-opts">
+                ${item.opts.map((opt, oi) => `<button type="button" class="quiz-opt" data-qi="${qi}" data-oi="${oi}">${String.fromCharCode(65 + oi)}. ${opt}</button>`).join('')}
+              </div>
+              <div class="quiz-exp hidden" id="gexp-${qi}"></div>
+            </div>
+          `).join('')}
+        </div>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px;">
+          <button type="button" class="btn-primary js-grade-submit" style="flex:0 0 auto;padding:11px 22px;">✓ Chấm điểm &amp; Nhận Sao</button>
+          <strong id="gradeQuizResult" style="font-size:0.94rem;color:var(--grade-dark);"></strong>
+        </div>
+      </div>
+    `;
+
+    mainEl.querySelector('.js-qz-back').addEventListener('click', renderGridView);
+    mainEl.querySelector('.js-go-fc').addEventListener('click', () => openFlashcards(grade));
+    mainEl.querySelectorAll('.quiz-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qi = Number(btn.dataset.qi);
+        picked[qi] = Number(btn.dataset.oi);
+        mainEl.querySelectorAll(`.quiz-opt[data-qi="${qi}"]`).forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      });
+    });
+
+    mainEl.querySelector('.js-grade-submit').addEventListener('click', () => {
+      let ok = 0;
+      questions.forEach((item, qi) => {
+        const u = picked[qi];
+        const right = u === item.ans;
+        if (right) ok++;
+        mainEl.querySelectorAll(`.quiz-opt[data-qi="${qi}"]`).forEach(b => {
+          const oi = Number(b.dataset.oi);
+          b.classList.remove('selected', 'correct', 'wrong');
+          if (oi === item.ans) b.classList.add('correct');
+          else if (oi === u) b.classList.add('wrong');
+        });
+        const exp = document.getElementById(`gexp-${qi}`);
+        exp.textContent = (right ? '✓ Chính xác! ' : '✕ Chưa đúng. ') + item.exp;
+        exp.classList.remove('hidden');
+      });
+      const pct = Math.round((ok / questions.length) * 100);
+      const stars = pct >= 90 ? 3 : pct >= 60 ? 2 : 1;
+      const earned = ok * 10 + 25;
+      addXp(earned);
+      Audio.playChord(['C4', 'E4', 'G4', 'C5'], 0.9, 'piano', 0.24);
+      document.getElementById('gradeQuizResult').textContent = `Kết quả Lớp ${grade}: ${ok}/${questions.length} câu (${pct}%) — ${'★'.repeat(stars)} (+${earned} XP)`;
+    });
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -634,13 +791,18 @@
     const g = Number(params.get('grade'));
     const unitParam = params.get('unit');
     const labParam = params.get('lab');
+    const modeParam = params.get('mode');
 
     if ([6, 7, 8, 9].includes(g)) {
       state.grade = g;
       saveState();
     }
 
-    if (labParam) {
+    if (modeParam === 'flashcard') {
+      openFlashcards(state.grade);
+    } else if (modeParam === 'quiz') {
+      openGradeQuiz(state.grade);
+    } else if (labParam) {
       openLab(labParam);
     } else if (unitParam && Curriculum.unitDetails[unitParam]) {
       openUnit(unitParam);
