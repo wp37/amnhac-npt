@@ -15,6 +15,7 @@ window.MusicAudio = (() => {
   let masterGain = null;
   let analyser = null;
   const activeVoices = new Map();
+  const playingVoices = new Set();
   let scheduledTimers = [];
 
   function ensureContext() {
@@ -142,8 +143,12 @@ window.MusicAudio = (() => {
     out.connect(masterGain);
     oscs.forEach(o => o.start(now));
 
-    return {
+    let stopped = false;
+    const voice = {
       stop(releaseSec = 0.25) {
+        if (stopped) return;
+        stopped = true;
+        playingVoices.delete(voice);
         const t = audio.currentTime;
         try {
           out.gain.cancelScheduledValues(t);
@@ -153,6 +158,8 @@ window.MusicAudio = (() => {
         } catch (_) {}
       }
     };
+    playingVoices.add(voice);
+    return voice;
   }
 
   function startNote(noteKey, timbre = 'piano', volume = 0.36) {
@@ -237,8 +244,10 @@ window.MusicAudio = (() => {
   function stopAllScheduled() {
     scheduledTimers.forEach(t => clearTimeout(t));
     scheduledTimers = [];
-    activeVoices.forEach(v => v.stop(0.06));
+    activeVoices.forEach(v => v.stop(0.03));
     activeVoices.clear();
+    Array.from(playingVoices).forEach(v => v.stop(0.03));
+    playingVoices.clear();
   }
 
   function playSequence(items, bpm = 96, timbre = 'piano', onStep, onDone) {

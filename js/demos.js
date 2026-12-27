@@ -406,13 +406,17 @@ window.SongDemos = (() => {
 
       mountEl.querySelectorAll('.js-mode').forEach(btn => {
         btn.addEventListener('click', () => {
+          window.MusicAudio.stopAllScheduled();
           mode = btn.dataset.mode;
+          activeIdx = -1;
           render();
         });
       });
 
       mountEl.querySelector('.js-beat-toggle').addEventListener('click', () => {
+        window.MusicAudio.stopAllScheduled();
         withBeat = !withBeat;
+        activeIdx = -1;
         render();
       });
 
@@ -427,6 +431,7 @@ window.SongDemos = (() => {
       });
 
       mountEl.querySelector('.js-demo-play').addEventListener('click', () => {
+        window.MusicAudio.stopAllScheduled();
         const timbre = mode === 'recorder' ? 'recorder' : 'piano';
         const seq = current.notes.map((it, idx) => ({
           ...it,
