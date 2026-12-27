@@ -75,8 +75,21 @@ body[data-grade="9"] {
   --grade-tint: #fff1f2;
 }
 
-body.projector-mode {
-  font-size: 18px;
+html.projector-mode {
+  font-size: 19.5px;
+}
+html.projector-mode .academic-topbar,
+html.projector-mode .site-footer {
+  display: none;
+}
+html.projector-mode .app-main,
+html.projector-mode .main-nav-inner {
+  max-width: 1440px;
+}
+html.projector-mode .projector-btn {
+  background: #b91c1c;
+  color: #ffffff;
+  border-color: #991b1b;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -1445,7 +1458,7 @@ button, input, textarea, select { font-family: inherit; }
    ========================================================================== */
 @media (max-width: 1024px) {
   .unit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .workspace-grid { grid-template-columns: 1fr; }
+  .workspace-grid { grid-template-columns: minmax(0, 1fr); }
   .lesson-sidebar { position: static; }
 }
 
@@ -1462,3 +1475,35 @@ button, input, textarea, select { font-family: inherit; }
   .p-key.black { width: 32px; }
   .poster-qr-row { flex-direction: column; text-align: center; }
 }
+
+/* ================= CHẾ ĐỘ TỐI (bật/tắt bằng nút 🌙) ================= */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-page: #071018;
+  --bg-card: #101c2b;
+  --ink-primary: #e8f1f8;
+  --ink-secondary: #c3d2e0;
+  --ink-muted: #8ea3b8;
+  --border-light: rgba(148, 197, 255, 0.16);
+}
+html[data-theme="dark"] body { background: radial-gradient(circle at 15% 0%, rgba(16,185,129,.16), transparent 42%), radial-gradient(circle at 90% 30%, rgba(56,189,248,.14), transparent 46%), #071018; color: #e8f1f8; }
+html[data-theme="dark"] body[data-grade] { --grade-tint: rgba(56,189,248,.12); --grade-dark: #6ee7b7; }
+html[data-theme="dark"] :is(.main-nav,.bento-card,.unit-card,.lesson-sidebar,.lesson-content,.lesson-card,.content-card,.quiz-item,.quiz-opt,.student-pill,.projector-btn,.back-btn,.mobile-grade-trigger,.mobile-grade-menu,.grade-btn.active,.info-box,.term-toggle,.modal-card) { background: rgba(18,32,48,.82); border-color: rgba(148,197,255,.18); color: #e8f1f8; }
+html[data-theme="dark"] :is(.brand-btn,.card-title,.quiz-q,.info-box h4,.lesson-nav-title,.term-title,.section-title,.modal-title,.card-meta-line,.card-meta-line strong,h2,h3,h4) { color: #e8f1f8; }
+html[data-theme="dark"] :is(.studio-card, .studio-box) h3 { color: #f8fafc; }
+html[data-theme="dark"] :is(.grade-segmented,.code-pill,.qr-mini-btn,.info-box,.unit-meta-box,.card-meta-box) { background: rgba(255,255,255,.06); color: #c3d2e0; }
+html[data-theme="dark"] :is(.info-box p,.card-meta-line,.p-note,.modal-desc) { color: #c3d2e0; }
+html[data-theme="dark"] .lesson-nav-btn:not(.active):hover { background: rgba(255,255,255,.06); }
+html[data-theme="dark"] .lesson-nav-btn.active { background: rgba(16,185,129,.14); }
+html[data-theme="dark"] .hero-cta-btn.solid { background: #e8f1f8; color: #053b2c; }
+html[data-theme="dark"] .quiz-opt.selected { background: #0c4a6e; border-color: #38bdf8; }
+html[data-theme="dark"] .quiz-opt.correct { background: #14532d; color: #dcfce7; border-color: #22c55e; }
+html[data-theme="dark"] .quiz-opt.wrong { background: #7f1d1d; color: #fee2e2; border-color: #f87171; }
+html[data-theme="dark"] .fc-front { background: linear-gradient(145deg,#14243a 0%,#0d3b33 100%); color: #e8f1f8; }
+html[data-theme="dark"] .fc-front * { color: #e8f1f8; }
+html[data-theme="dark"] .stat-streak { background: rgba(251,191,36,.14); color: #fde68a; border-color: rgba(251,191,36,.35); }
+html[data-theme="dark"] .stat-xp { background: rgba(99,102,241,.18); color: #c7d2fe; border-color: rgba(129,140,248,.4); }
+html[data-theme="dark"] .demo-feature { background: linear-gradient(95deg,#101c2b 0%,#0c342c 100%) !important; }
+html[data-theme="dark"] .site-footer { background: #0a1522; }
+body, .main-nav, .bento-card, .unit-card, .lesson-content { transition: background-color .45s ease, color .45s ease, border-color .45s ease; }
+@media (max-width: 640px) { .workspace-grid > * { min-width: 0; } .lesson-nav-title, .lesson-nav-kicker { white-space: normal; } }

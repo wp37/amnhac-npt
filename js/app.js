@@ -107,7 +107,7 @@
 
       <!-- Thẻ riêng nổi bật: Kho Đàn & Sáo Demo theo bài SGK -->
       <section class="term-section" style="margin-bottom:24px;">
-        <div class="bento-card ready js-hero-demos" style="cursor:pointer;flex-direction:row;align-items:center;gap:16px;flex-wrap:wrap;border-color:var(--grade-accent);background:linear-gradient(95deg,#ffffff 0%,var(--grade-tint) 100%);">
+        <div class="bento-card ready js-hero-demos demo-feature" style="cursor:pointer;flex-direction:row;align-items:center;gap:16px;flex-wrap:wrap;border-color:var(--grade-accent);background:linear-gradient(95deg,#ffffff 0%,var(--grade-tint) 100%);">
           <div style="flex:1;min-width:240px;">
             <div class="pill-group" style="margin-bottom:6px;">
               <span class="code-pill">🎶 Thẻ chuyên biệt · Lớp ${state.grade} KNTT</span>
@@ -875,10 +875,29 @@
       openLab('piano');
     });
 
-    document.getElementById('projectorBtn').addEventListener('click', (e) => {
-      const pressed = e.currentTarget.getAttribute('aria-pressed') === 'true';
-      e.currentTarget.setAttribute('aria-pressed', String(!pressed));
-      document.body.classList.toggle('projector-mode', !pressed);
+    const projBtn = document.getElementById('projectorBtn');
+    const setProjectorUI = (on) => {
+      projBtn.setAttribute('aria-pressed', String(on));
+      document.documentElement.classList.toggle('projector-mode', on);
+      projBtn.innerHTML = on
+        ? '✕ <span class="proj-label">Thoát trình chiếu</span>'
+        : '🖥️ <span class="proj-label">Trình chiếu</span>';
+    };
+
+    projBtn.addEventListener('click', () => {
+      const next = projBtn.getAttribute('aria-pressed') !== 'true';
+      setProjectorUI(next);
+      if (next) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else if (document.fullscreenElement) {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    });
+
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && document.documentElement.classList.contains('projector-mode')) {
+        setProjectorUI(false);
+      }
     });
 
     document.getElementById('editStudentBtn').addEventListener('click', () => {
