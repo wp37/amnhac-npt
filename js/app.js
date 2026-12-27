@@ -114,7 +114,7 @@
               <span class="ready-pill"><span class="ready-dot"></span> ${(window.SongDemos?.DEMOS_BY_GRADE[state.grade] || []).length} bài thực hành có sẵn</span>
             </div>
             <h3 class="card-title" style="font-size:1.1rem;">Kho Đàn Kèn Phím, Sáo Recorder &amp; Nhịp Demo Theo Bài SGK Lớp ${state.grade}</h3>
-            <p class="card-pages" style="margin:4px 0 0;">Chạy đồng bộ Khuông nhạc SVG ↔ Sơ đồ 8 lỗ Sáo Recorder ↔ Phím đàn có số ngón 1–5 + Gõ nhịp (2/4, 3/4, 4/4) &amp; chỉnh tốc độ BPM.</p>
+            <p class="card-pages" style="margin:4px 0 0;">Chạy đồng bộ Khuông nhạc SVG ↔ Sơ đồ 8 lỗ Sáo Recorder ↔ Phím đàn có số ngón 1–5 + Gõ nhịp (2/4, 3/4, 4/4, 3/8, 6/8) &amp; chỉnh tốc độ BPM.</p>
           </div>
           <button type="button" class="btn-enter" style="padding:10px 18px;font-size:0.84rem;">Mở Kho Đàn &amp; Sáo Demo ›</button>
         </div>
@@ -535,7 +535,7 @@
         </div>
         <div id="mountStudio"></div>
       `;
-      Studio.mountMetronomeAndConducting(stage.querySelector('#mountStudio'), registerCleanup);
+      Studio.mountMetronomeAndConducting(stage.querySelector('#mountStudio'), registerCleanup, { meter: '2/4', bpm: 100 });
       markDone();
     } else if (lessonId === 'u1-nghe') {
       const savedNote = state.journals[lessonId] || '';
@@ -600,19 +600,19 @@
       drawStaff();
       stage.querySelector('.js-play-scale').addEventListener('click', () => {
         currentSeq = detail.readingScale;
-        Audio.playSequence(currentSeq, 96, 'piano', (i) => drawStaff(i), () => drawStaff(-1));
+        Audio.playSequence(currentSeq, 96, 'piano', (i) => drawStaff(i), () => drawStaff(-1), { metronome: { meter: '2/4' } });
       });
       stage.querySelector('.js-play-arp').addEventListener('click', () => {
         currentSeq = detail.readingArpeggio;
-        Audio.playSequence(currentSeq, 92, 'piano', (i) => drawStaff(i), () => drawStaff(-1));
+        Audio.playSequence(currentSeq, 92, 'piano', (i) => drawStaff(i), () => drawStaff(-1), { metronome: { meter: '2/4' } });
       });
       markDone();
     } else if (lessonId === 'u2-hat') {
       stage.innerHTML = bodyHtml + `
-        <p class="stage-lead">Nhạc và lời: <strong>Trịnh Công Sơn</strong> · Sắc thái vui tươi, rộn ràng · Thực hành hát nối tiếp, hòa giọng &amp; gõ đệm.</p>
+        <p class="stage-lead">Nhạc và lời: <strong>Trịnh Công Sơn</strong> · Nhịp 2/4 · Sắc thái vui tươi, rộn ràng · Thực hành hát nối tiếp, hòa giọng &amp; gõ đệm.</p>
         <div id="mountStudio"></div>
       `;
-      Studio.mountMetronomeAndConducting(stage.querySelector('#mountStudio'), registerCleanup);
+      Studio.mountMetronomeAndConducting(stage.querySelector('#mountStudio'), registerCleanup, { meter: '2/4', bpm: 108 });
       markDone();
     } else if (lessonId === 'u2-nghe') {
       stage.innerHTML = bodyHtml + `
@@ -625,10 +625,17 @@
       const wrap = stage.querySelector('#danubeStaff');
       const draw = (ai = -1) => {
         wrap.innerHTML = Notation.renderStaffSVG(detail.danubeMelody, { timeSig: '3/4', showVi: true, activeIndex: ai });
+        wrap.querySelectorAll('.staff-note').forEach(g => {
+          g.addEventListener('click', () => {
+            const i = Number(g.dataset.idx);
+            Audio.playNoteOnce(detail.danubeMelody[i].note, 0.55, 'strings', 0.38);
+            draw(i);
+          });
+        });
       };
       draw();
       stage.querySelector('.js-play-danube').addEventListener('click', () => {
-        Audio.playSequence(detail.danubeMelody, 126, 'strings', (i) => draw(i), () => draw(-1));
+        Audio.playSequence(detail.danubeMelody, 126, 'strings', (i) => draw(i), () => draw(-1), { metronome: { meter: '3/4' } });
       });
       markDone();
     } else if (lessonId === 'u2-latin') {
@@ -638,7 +645,7 @@
       `;
       const wrap = stage.querySelector('#latinStaff');
       const draw = (ai = -1) => {
-        wrap.innerHTML = Notation.renderStaffSVG(detail.latinNotes, { timeSig: '4/4', showVi: true, showLatin: true, activeIndex: ai });
+        wrap.innerHTML = Notation.renderStaffSVG(detail.latinNotes, { timeSig: null, showVi: true, showLatin: true, activeIndex: ai });
         wrap.querySelectorAll('.staff-note').forEach(g => {
           g.addEventListener('click', () => {
             const i = Number(g.dataset.idx);
@@ -651,7 +658,7 @@
       markDone();
     } else if (lessonId === 'u2-nhaccu') {
       stage.innerHTML = bodyHtml + `
-        <p class="stage-lead">Thực hành thế bấm Sáo Recorder Soprano (Si – La – Son) chuẩn SGK Âm nhạc 6 KNTT.</p>
+        <p class="stage-lead">Thực hành thế bấm Sáo Recorder Soprano (9 nốt chuẩn Baroque) theo SGK Âm nhạc KNTT.</p>
         <div id="mountStudio"></div>
       `;
       Studio.mountRecorderLab(stage.querySelector('#mountStudio'));
@@ -666,11 +673,11 @@
           <p class="stage-lead">${m.songInfo}</p>
           <div class="info-grid">
             <div class="info-box"><h4>Nhịp &amp; Tốc độ gợi ý</h4><p>Nhịp <strong>${m.meter}</strong> · Tốc độ khoảng <strong>${m.bpm} BPM</strong>. Kết hợp vỗ tay/thanh phách giữ đều phách mạnh – nhẹ.</p></div>
-            <div class="info-box"><h4>Thực hành trên lớp</h4><p>Bật máy giữ nhịp bên dưới, chọn đúng nhịp <strong>${m.meter}</strong> và luyện hát nối tiếp – hòa giọng theo tổ/nhóm.</p></div>
+            <div class="info-box"><h4>Thực hành trên lớp</h4><p>Máy giữ nhịp bên dưới đã cài sẵn nhịp <strong>${m.meter}</strong> (${m.bpm} BPM) — bấm bắt đầu để luyện hát nối tiếp và hòa giọng theo tổ/nhóm.</p></div>
           </div>
           <div id="mountStudio"></div>
         `;
-        Studio.mountMetronomeAndConducting(stage.querySelector('#mountStudio'), registerCleanup);
+        Studio.mountMetronomeAndConducting(stage.querySelector('#mountStudio'), registerCleanup, { meter: m.meter, bpm: m.bpm });
         markDone();
       } else if (lessonId.endsWith('-nghe')) {
         const savedNote = state.journals[lessonId] || '';
@@ -694,17 +701,27 @@
           if (ta.value.trim().length > 10) markDone();
         });
       } else if (lessonId.endsWith('-lythuyet')) {
+        let withBeat = true;
         stage.innerHTML = bodyHtml + `
           <p class="stage-lead">${m.theoryDesc}</p>
           <div class="studio-controls" style="margin-bottom:10px;">
             <button type="button" class="btn-primary js-play-umel" style="flex:0 0 auto;">▶ Nghe giai điệu mẫu (${m.meter})</button>
+            <button type="button" class="btn-ghost js-umel-beat" style="flex:0 0 auto;">🥁 Gõ nhịp: Bật</button>
             <button type="button" class="btn-ghost js-stop-umel" style="flex:0 0 auto;">⏹ Dừng</button>
           </div>
           <div class="staff-box" id="uStaffWrap"></div>
         `;
         const wrap = stage.querySelector('#uStaffWrap');
+        const beatBtn = stage.querySelector('.js-umel-beat');
         const draw = (ai = -1) => {
-          wrap.innerHTML = Notation.renderStaffSVG(m.melody, { timeSig: m.meter, showVi: true, showLatin: true, activeIndex: ai });
+          wrap.innerHTML = Notation.renderStaffSVG(m.melody, {
+            timeSig: m.meter,
+            pickupBeats: m.pickupBeats || 0,
+            repeatEnd: !!m.repeatEnd,
+            showVi: true,
+            showLatin: true,
+            activeIndex: ai
+          });
           wrap.querySelectorAll('.staff-note').forEach(g => {
             g.addEventListener('click', () => {
               const i = Number(g.dataset.idx);
@@ -714,8 +731,19 @@
           });
         };
         draw();
+        beatBtn.addEventListener('click', () => {
+          withBeat = !withBeat;
+          beatBtn.textContent = `🥁 Gõ nhịp: ${withBeat ? 'Bật' : 'Tắt'}`;
+        });
         stage.querySelector('.js-play-umel').addEventListener('click', () => {
-          Audio.playSequence(m.melody, m.bpm, 'piano', (i) => draw(i), () => draw(-1));
+          Audio.playSequence(
+            m.melody,
+            m.bpm,
+            'piano',
+            (i) => draw(i),
+            () => draw(-1),
+            { metronome: withBeat ? { meter: m.meter, pickupBeats: m.pickupBeats || 0 } : null }
+          );
         });
         stage.querySelector('.js-stop-umel').addEventListener('click', () => {
           Audio.stopAllScheduled();

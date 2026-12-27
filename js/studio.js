@@ -19,11 +19,16 @@ window.MusicStudio = (() => {
     { note: 'C5',  type: 'white', en: 'C',  vi: 'Đô₂',  kbd: 'k' }
   ];
 
-  const RECORDER_NOTES = [
-    { note: 'B4', vi: 'Si (B)', desc: 'Ngón cái bịt lỗ 0 + ngón trỏ trái bịt lỗ 1.', holes: { thumb: true, h1: true, h2: false, h3: false } },
-    { note: 'A4', vi: 'La (A)', desc: 'Ngón cái lỗ 0 + trỏ lỗ 1 + giữa lỗ 2.', holes: { thumb: true, h1: true, h2: true, h3: false } },
-    { note: 'G4', vi: 'Son (G)', desc: 'Ngón cái lỗ 0 + ba ngón trỏ, giữa, áp út bịt lỗ 1–2–3.', holes: { thumb: true, h1: true, h2: true, h3: true } }
-  ];
+  const RECORDER_NOTE_ORDER = ['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4', 'C5', 'D5'];
+  function getRecorderNotes() {
+    const map = window.MusicNotation?.RECORDER_FINGERINGS || {};
+    return RECORDER_NOTE_ORDER.map(note => ({
+      note,
+      vi: map[note]?.vi || note,
+      desc: map[note]?.desc || '',
+      holes: map[note]?.holes || {}
+    }));
+  }
 
   function mountPiano(container, registerCleanup, opts = {}) {
     let timbre = opts.timbre || 'piano';
@@ -135,8 +140,8 @@ window.MusicStudio = (() => {
     });
 
     container.querySelector('.js-chord-am').addEventListener('click', () => {
-      window.MusicAudio.playChord(['A3', 'C4', 'E4'], 1.1, timbre, 0.28);
-      readout.textContent = 'Hợp âm Am (La – Đô – Mi)';
+      window.MusicAudio.playChord(['C4', 'E4', 'A4'], 1.1, timbre, 0.28);
+      readout.textContent = 'Hợp âm Am (La – Đô – Mi · đảo 1)';
       ['C4', 'E4', 'A4'].forEach(n => keyEls[n]?.classList.add('active'));
       setTimeout(() => ['C4', 'E4', 'A4'].forEach(n => keyEls[n]?.classList.remove('active')), 650);
     });
@@ -165,9 +170,10 @@ window.MusicStudio = (() => {
     });
   }
 
-  function mountMetronomeAndConducting(container, registerCleanup) {
-    let meter = '2/4';
-    let bpm = 96;
+  function mountMetronomeAndConducting(container, registerCleanup, opts = {}) {
+    const VALID_METERS = ['2/4', '3/4', '4/4', '3/8', '6/8'];
+    let meter = VALID_METERS.includes(opts.meter) ? opts.meter : '2/4';
+    let bpm = Math.max(56, Math.min(168, Number(opts.bpm) || 96));
     let running = false;
     let beat = 0;
     let timer = null;
@@ -176,7 +182,7 @@ window.MusicStudio = (() => {
       <div class="studio-panel">
         <div class="studio-head">
           <div>
-            <h3>🎼 Máy Giữ Nhịp &amp; Sơ Đồ Đánh Nhịp (2/4 – 3/4 – 4/4)</h3>
+            <h3>🎼 Máy Giữ Nhịp &amp; Sơ Đồ Đánh Nhịp (2/4 – 3/4 – 4/4 – 3/8 – 6/8)</h3>
             <p class="studio-sub">Luyện đánh nhịp đồng bộ phách mạnh/nhẹ cho cả 4 khối 6–7–8–9</p>
           </div>
           <div class="note-readout">Phách: <strong class="js-beat-txt">—</strong></div>
@@ -185,13 +191,11 @@ window.MusicStudio = (() => {
           <div style="text-align:center;" class="js-conduct-svg"></div>
           <div>
             <div class="studio-controls" style="margin-top:0;">
-              <button type="button" class="st-btn active js-meter" data-m="2/4">Nhịp 2/4</button>
-              <button type="button" class="st-btn js-meter" data-m="3/4">Nhịp 3/4</button>
-              <button type="button" class="st-btn js-meter" data-m="4/4">Nhịp 4/4</button>
+              ${VALID_METERS.map(m => `<button type="button" class="st-btn ${m === meter ? 'active' : ''} js-meter" data-m="${m}">Nhịp ${m}</button>`).join('')}
             </div>
             <div style="margin:14px 0; font-size:0.84rem;">
-              Tốc độ (BPM): <strong class="js-bpm-val" style="color:#38bdf8;font-family:var(--font-mono)">96</strong>
-              <input type="range" min="56" max="152" value="96" class="js-bpm-range" style="width:100%;margin-top:6px;" />
+              Tốc độ (BPM): <strong class="js-bpm-val" style="color:#38bdf8;font-family:var(--font-mono)">${bpm}</strong>
+              <input type="range" min="56" max="168" value="${bpm}" class="js-bpm-range" style="width:100%;margin-top:6px;" />
             </div>
             <button type="button" class="st-btn primary js-metro-toggle">▶ Bắt đầu giữ nhịp</button>
           </div>
@@ -211,7 +215,10 @@ window.MusicStudio = (() => {
     const bpmRange = container.querySelector('.js-bpm-range');
     const toggleBtn = container.querySelector('.js-metro-toggle');
 
-    function maxBeats() { return meter === '2/4' ? 2 : meter === '3/4' ? 3 : 4; }
+    function maxBeats() {
+      const top = parseInt(meter.split('/')[0], 10);
+      return Number.isFinite(top) ? top : 2;
+    }
     function draw() { svgWrap.innerHTML = window.MusicNotation.renderConductingSVG(meter, beat); }
     draw();
 
@@ -228,8 +235,8 @@ window.MusicStudio = (() => {
     function tick() {
       beat = (beat % maxBeats()) + 1;
       const isStrong = beat === 1;
-      const isMed = meter === '4/4' && beat === 3;
-      window.MusicAudio.playPercussion(isStrong ? 'drum' : 'woodblock', isStrong || isMed);
+      const isMed = (meter === '4/4' && beat === 3) || (meter === '6/8' && beat === 4);
+      window.MusicAudio.playMetronomeBeat(meter, beat);
       beatTxt.textContent = `${beat}/${maxBeats()} ${isStrong ? '(Mạnh)' : isMed ? '(Mạnh vừa)' : '(Nhẹ)'}`;
       draw();
     }
@@ -246,7 +253,10 @@ window.MusicStudio = (() => {
     bpmRange.addEventListener('input', () => {
       bpm = parseInt(bpmRange.value, 10);
       bpmVal.textContent = bpm;
-      if (running) start();
+      if (running) {
+        if (timer) clearInterval(timer);
+        timer = setInterval(tick, (60 / bpm) * 1000);
+      }
     });
 
     container.querySelectorAll('.js-meter').forEach(btn => {
@@ -347,24 +357,28 @@ window.MusicStudio = (() => {
   }
 
   function mountRecorderLab(container) {
-    let current = RECORDER_NOTES[0];
+    const notes = getRecorderNotes();
+    let current = notes.find(n => n.note === 'B4') || notes[0];
     container.innerHTML = `
       <div class="studio-panel">
         <div class="studio-head">
           <div>
-            <h3>🪈 Sáo Recorder Soprano (Si – La – Son)</h3>
-            <p class="studio-sub">Bấm chọn nốt để xem sơ đồ bấm lỗ chuẩn SGK KNTT và nghe âm sắc mẫu</p>
+            <h3>🪈 Sáo Recorder Soprano (9 nốt chuẩn Baroque: Đô₁ → Rê₂)</h3>
+            <p class="studio-sub">Bấm chọn nốt để xem sơ đồ 8 lỗ chuẩn SGK KNTT 6–7–8–9 và nghe âm sắc mẫu</p>
           </div>
           <div class="note-readout">Đang bấm: <strong class="js-rec-lbl">${current.vi}</strong></div>
         </div>
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:16px; align-items:center;">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:16px; align-items:center;">
           <div style="text-align:center;" class="js-rec-svg"></div>
           <div>
             <div class="studio-controls" style="margin-top:0;">
-              ${RECORDER_NOTES.map((n, i) => `<button type="button" class="st-btn ${i === 0 ? 'active' : ''} js-rec-btn" data-idx="${i}">${n.vi}</button>`).join('')}
+              ${notes.map((n, i) => `<button type="button" class="st-btn ${n.note === current.note ? 'active' : ''} js-rec-btn" data-idx="${i}">${n.vi}</button>`).join('')}
             </div>
             <p class="js-rec-desc" style="font-size:0.86rem;color:#cbd5e1;margin:14px 0;">${current.desc}</p>
-            <button type="button" class="st-btn primary js-rec-drill">▶ Thổi mẫu tiết tấu (Si – La – Son)</button>
+            <div class="studio-controls" style="margin-top:6px;">
+              <button type="button" class="st-btn primary js-rec-drill">▶ Thổi mẫu (Si – La – Son)</button>
+              <button type="button" class="st-btn js-rec-scale">▶ Thổi gam Đô₁ → Rê₂</button>
+            </div>
           </div>
         </div>
       </div>
@@ -377,14 +391,15 @@ window.MusicStudio = (() => {
       svgWrap.innerHTML = window.MusicNotation.renderRecorderSVG(current);
       lbl.textContent = current.vi;
       desc.textContent = current.desc;
+      container.querySelectorAll('.js-rec-btn').forEach(b => {
+        b.classList.toggle('active', notes[parseInt(b.dataset.idx, 10)]?.note === current.note);
+      });
     };
     render();
 
     container.querySelectorAll('.js-rec-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        current = RECORDER_NOTES[parseInt(btn.dataset.idx, 10)];
-        container.querySelectorAll('.js-rec-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+        current = notes[parseInt(btn.dataset.idx, 10)];
         render();
         window.MusicAudio.playNoteOnce(current.note, 0.7, 'recorder', 0.38);
       });
@@ -396,8 +411,16 @@ window.MusicStudio = (() => {
         { note: 'B4', beats: 1 }, { note: 'A4', beats: 1 }, { note: 'G4', beats: 2 }
       ];
       window.MusicAudio.playSequence(seq, 92, 'recorder', (idx) => {
-        const found = RECORDER_NOTES.find(n => n.note === seq[idx].note);
+        const found = notes.find(n => n.note === seq[idx].note);
         if (found) { current = found; render(); }
+      });
+    });
+
+    container.querySelector('.js-rec-scale').addEventListener('click', () => {
+      const seq = notes.map(n => ({ note: n.note, beats: 1 }));
+      window.MusicAudio.playSequence(seq, 88, 'recorder', (idx) => {
+        current = notes[idx];
+        render();
       });
     });
   }
