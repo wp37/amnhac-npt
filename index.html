@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Âm Nhạc THCS Nhuận Phú Tân (6-7-8-9) — Học Liệu Số KNTT</title>
+  <meta name="description" content="Hệ thống Học Liệu Số & Phòng Lab Âm Nhạc THCS (Lớp 6, 7, 8, 9 — Kết nối tri thức) của Trường THCS Nhuận Phú Tân. Tích hợp Đàn Piano Ảo, Máy giữ nhịp, Khuông nhạc SVG, Sáo Recorder, Kèn phím và Trắc nghiệm tự học." />
+  <meta property="og:title" content="Âm Nhạc THCS Nhuận Phú Tân (6-7-8-9) — Học Liệu Số KNTT" />
+  <meta property="og:description" content="Cổng tự học Âm nhạc THCS 6-7-8-9 tích hợp Phòng Lab Nhạc Cụ Ảo, Sơ đồ đánh nhịp & Trắc nghiệm chấm điểm tức thì." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-grade="6">
+  <!-- Sticky Header (Kế thừa Refero Academic Topbar + Grade Switcher từ hệ sinh thái NPT) -->
+  <header class="site-header">
+    <!-- Top Academic Banner -->
+    <div class="academic-topbar">
+      <div class="topbar-inner">
+        <div class="school-identity">
+          <div class="school-icon" aria-hidden="true">🎵</div>
+          <span class="school-name">TRƯỜNG THCS NHUẬN PHÚ TÂN</span>
+          <span class="topbar-sep">•</span>
+          <span class="school-dept">Tổ GDTC – Âm nhạc – Nghệ thuật — Xã Nhuận Phú Tân, Tỉnh Vĩnh Long</span>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="lab-pill-btn" id="openLabBtn" title="Mở Cổng Phòng Lab Nhạc Cụ & Lý Thuyết (Lớp 6, 7, 8, 9)">
+            <span>🎹 Phòng Lab Nhạc Cụ (6-7-8-9)</span>
+          </button>
+          <span class="lms-tag">Học Liệu Số Âm Nhạc KNTT</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navigation: Grade Switcher & Student Gamification Stats -->
+    <div class="main-nav">
+      <div class="main-nav-inner">
+        <div class="nav-left">
+          <!-- Brand Home Button -->
+          <button type="button" class="brand-btn" id="homeBtn" title="Về trang chủ danh sách chủ đề">
+            <span class="brand-badge">♫</span>
+            <span class="brand-text">
+              <strong>amnhac-npt</strong>
+              <small>KNTT 6–7–8–9</small>
+            </span>
+          </button>
+
+          <!-- Mobile Grade Dropdown (< 640px) -->
+          <div class="mobile-grade-wrap">
+            <button type="button" class="mobile-grade-trigger" id="mobileGradeBtn" aria-expanded="false">
+              <span>🎓 Khối Lớp <strong id="mobileGradeNum">6</strong></span>
+              <span class="chevron">▾</span>
+            </button>
+            <div class="mobile-grade-menu hidden" id="mobileGradeMenu">
+              <div class="menu-caption">CHỌN KHỐI LỚP</div>
+              <button type="button" class="mobile-grade-item" data-grade-select="6">🎓 Âm nhạc Lớp 6</button>
+              <button type="button" class="mobile-grade-item" data-grade-select="7">🎓 Âm nhạc Lớp 7</button>
+              <button type="button" class="mobile-grade-item" data-grade-select="8">🎓 Âm nhạc Lớp 8</button>
+              <button type="button" class="mobile-grade-item" data-grade-select="9">🎓 Âm nhạc Lớp 9</button>
+            </div>
+          </div>
+
+          <!-- Desktop Floating Segmented Control (>= 640px) -->
+          <nav class="grade-segmented" aria-label="Chọn khối lớp">
+            <span class="grade-label">🎓 KHỐI:</span>
+            <button type="button" class="grade-btn active" data-grade-select="6">Lớp 6 <span class="active-dot"></span></button>
+            <button type="button" class="grade-btn" data-grade-select="7">Lớp 7 <span class="active-dot"></span></button>
+            <button type="button" class="grade-btn" data-grade-select="8">Lớp 8 <span class="active-dot"></span></button>
+            <button type="button" class="grade-btn" data-grade-select="9">Lớp 9 <span class="active-dot"></span></button>
+          </nav>
+        </div>
+
+        <!-- Student Stats: Name/Class, Streak, XP, Projector -->
+        <div class="nav-right">
+          <button type="button" class="student-pill" id="editStudentBtn" title="Đổi họ tên và lớp học">
+            <span class="student-avatar">👤</span>
+            <span class="student-name" id="headerStudentName">Học sinh NPT</span>
+            <span class="student-class" id="headerStudentClass">6/1</span>
+          </button>
+
+          <div class="stats-group">
+            <div class="stat-pill stat-streak" title="Số ngày tự học liên tục">
+              <span>🔥</span>
+              <strong id="headerStreak">1</strong>
+              <span class="stat-unit">ngày</span>
+            </div>
+            <div class="stat-pill stat-xp" title="Tổng điểm kinh nghiệm âm nhạc">
+              <span>🏆</span>
+              <strong id="headerXp">0</strong>
+              <span class="stat-unit">XP</span>
+            </div>
+            <button type="button" class="projector-btn" id="projectorBtn" aria-pressed="false" title="Bật chế độ chữ lớn khi trình chiếu trên lớp">
+              🖥️ <span class="proj-label">Trình chiếu</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dynamic Viewport -->
+  <main id="appMain" class="app-main"></main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>TRƯỜNG THCS NHUẬN PHÚ TÂN • TỔ GDTC – ÂM NHẠC – NGHỆ THUẬT</strong>
+      </div>
+      <p>
+        Cổng tự học &amp; thực hành môn <strong>Âm nhạc THCS (Lớp 6 – 7 – 8 – 9, bộ sách Kết nối tri thức với cuộc sống)</strong>.
+        Âm thanh tổng hợp trực tiếp bằng Web Audio API — chạy mượt 0ms trên điện thoại, Zalo WebView và bảng tương tác lớp học.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Modal: Thông tin học sinh -->
+  <div class="modal-backdrop hidden" id="studentModal" role="dialog" aria-modal="true" aria-labelledby="studentModalTitle">
+    <div class="modal-card modal-sm">
+      <h3 id="studentModalTitle" class="modal-title">👤 Thông tin học sinh</h3>
+      <p class="modal-desc">Thông tin này hiển thị trên Phiếu Kết Quả Tự Học khi gửi qua Zalo cho Thầy/Cô.</p>
+      <form id="studentForm" class="modal-form">
+        <label class="form-field">
+          <span>Họ và tên học sinh:</span>
+          <input type="text" id="inputStudentName" required placeholder="Ví dụ: Nguyễn Minh Anh" />
+        </label>
+        <label class="form-field">
+          <span>Lớp (THCS Nhuận Phú Tân):</span>
+          <input type="text" id="inputStudentClass" required placeholder="Ví dụ: 6/1, 7/2, 8/3, 9/1..." />
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" data-close-modal="studentModal">Đóng</button>
+          <button type="submit" class="btn-primary">Lưu thông tin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Thông báo chủ đề đang biên soạn -->
+  <div class="modal-backdrop hidden" id="upcomingModal" role="dialog" aria-modal="true">
+    <div class="modal-card modal-sm text-center">
+      <div class="modal-icon-box amber">⏳</div>
+      <span class="modal-pill amber">Đang biên soạn học liệu tương tác</span>
+      <h3 id="upcomingTitle" class="modal-title center">Chủ đề</h3>
+      <p id="upcomingSubtitle" class="modal-sub"></p>
+      <p class="modal-desc">
+        Bài học chi tiết đang được <strong>Tổ GDTC – Âm nhạc – Nghệ thuật, Trường THCS Nhuận Phú Tân</strong> biên soạn chuẩn hóa theo SGK Kết nối tri thức &amp; Kế hoạch giáo dục (PL3).
+      </p>
+      <div class="modal-highlight-box">
+        <strong>✨ Học liệu đã sẵn sàng trải nghiệm ngay:</strong>
+        <p>• <strong>Lớp 6 — Chủ đề 1 &amp; Chủ đề 2</strong> (đầy đủ Hát, Nghe nhạc, Piano, 4 thuộc tính âm thanh, Đọc nhạc, Recorder, Kèn phím &amp; Trắc nghiệm).<br/>
+        • <strong>Phòng Lab Nhạc Cụ (6-7-8-9)</strong>: Đàn Piano Ảo, Máy giữ nhịp 2/4–3/4–4/4 &amp; Oscilloscope dùng chung cho cả 4 khối!</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" data-close-modal="upcomingModal">Quay lại</button>
+        <button type="button" class="btn-primary" id="upcomingOpenLabBtn">🎹 Mở Phòng Lab ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Thẻ Bài Học & Mã QR Gửi Zalo (Chuẩn mẫu Navy #091326 + Gold) -->
+  <div class="modal-backdrop hidden" id="posterModal" role="dialog" aria-modal="true">
+    <div class="modal-card modal-md">
+      <div class="modal-header-row">
+        <h3 class="modal-title">📲 Thẻ Bài Học &amp; Mã QR Gửi Zalo</h3>
+        <button type="button" class="close-x" data-close-modal="posterModal" aria-label="Đóng">✕</button>
+      </div>
+      <div class="poster-card" id="posterCard">
+        <div class="poster-border">
+          <div class="poster-top">
+            <span class="poster-badge">HD • AMNHAC-NPT</span>
+            <span class="poster-school">THCS NHUẬN PHÚ TÂN</span>
+          </div>
+          <div class="poster-grade" id="posterGradeLabel">ÂM NHẠC LỚP 6 • KẾT NỐI TRI THỨC</div>
+          <h4 class="poster-title" id="posterUnitTitle">Chủ đề 1: Tuổi học trò</h4>
+          <p class="poster-meta" id="posterUnitMeta">Bài hát &amp; Nhạc cụ tương tác</p>
+          <div class="poster-qr-row">
+            <div class="poster-qr-box">
+              <img id="posterQrImg" alt="Mã QR truy cập nhanh bài học" width="132" height="132" />
+            </div>
+            <div class="poster-qr-info">
+              <div class="poster-qr-hint">Quét mã QR hoặc chạm link để vào thẳng bài học — không cần chọn lớp!</div>
+              <code class="poster-url" id="posterUrlText"></code>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="copyLinkBtn">🔗 Sao chép Link</button>
+        <button type="button" class="btn-primary" id="copyZaloBtn">💬 Sao chép tin nhắn gửi Zalo</button>
+      </div>
+      <div class="copy-toast hidden" id="copyToast">✓ Đã sao chép vào bộ nhớ tạm!</div>
+    </div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/notation.js"></script>
+  <script src="js/curriculum.js"></script>
+  <script src="js/studio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
