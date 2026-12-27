@@ -13,12 +13,12 @@ window.AmNhacCurriculum = {
       units: [
         { id: 'g6-c01', num: 1, term: 1, periods: 'Tiết 1–4', title: 'Chủ đề 1: Tuổi học trò', song: 'Con đường học trò (NS Nguyễn Văn Hiên)', theory: '4 thuộc tính âm thanh · Nhịp 2/4 · Đàn Piano', ready: true, labTab: 'piano' },
         { id: 'g6-c02', num: 2, term: 1, periods: 'Tiết 5–8', title: 'Chủ đề 2: Cuộc sống tươi đẹp', song: 'Đời sống không già vì có chúng em (Trịnh Công Sơn)', theory: 'The Blue Danube (3/4) · Chữ cái Latin · Recorder', ready: true, labTab: 'recorder' },
-        { id: 'g6-c03', num: 3, term: 1, periods: 'Tiết 10–13', title: 'Chủ đề 3: Nhớ ơn thầy cô', song: 'Thầy cô là tất cả', theory: 'Nhịp 4/4 (C) · Bài đọc nhạc số 2 · Hát bè', ready: false, labTab: 'metronome' },
-        { id: 'g6-c04', num: 4, term: 1, periods: 'Tiết 14–17', title: 'Chủ đề 4: Ước mơ hòa bình', song: 'Những ước mơ', theory: 'Giao hưởng số 9 (Beethoven) · NS Văn Ký · Nhạc cụ', ready: false, labTab: 'piano' },
-        { id: 'g6-c05', num: 5, term: 2, periods: 'Tiết 19–22', title: 'Chủ đề 5: Giai điệu quê hương', song: 'Mưa rơi (Dân ca Khơ Mú)', theory: 'Bài đọc nhạc số 3 · Giới thiệu Khèn & Sáo trúc', ready: false, labTab: 'recorder' },
-        { id: 'g6-c06', num: 6, term: 2, periods: 'Tiết 23–26', title: 'Chủ đề 6: Mẹ trong trái tim em', song: 'Chỉ có một trên đời', theory: 'Cung & nửa cung · NS Brahms (Lullaby) · Đọc nhạc 4', ready: false, labTab: 'piano' },
-        { id: 'g6-c07', num: 7, term: 2, periods: 'Tiết 28–31', title: 'Chủ đề 7: Âm nhạc nước ngoài', song: 'Hãy để mặt trời luôn chiếu sáng', theory: 'Dấu hóa (♯, ♭, ♮) · Auld Lang Syne · Đọc nhạc 5', ready: false, labTab: 'piano' },
-        { id: 'g6-c08', num: 8, term: 2, periods: 'Tiết 32–34', title: 'Chủ đề 8: Bác Hồ với thiếu nhi', song: 'Bác Hồ – Người cho em tất cả', theory: 'Như có Bác trong ngày đại thắng · Ôn tập cuối năm', ready: false, labTab: 'metronome' }
+        { id: 'g6-c03', num: 3, term: 1, periods: 'Tiết 10–13', title: 'Chủ đề 3: Nhớ ơn thầy cô', song: 'Thầy cô là tất cả', theory: 'Nhịp 4/4 (C) · Bài đọc nhạc số 2 · Hát bè', ready: true, labTab: 'metronome' },
+        { id: 'g6-c04', num: 4, term: 1, periods: 'Tiết 14–17', title: 'Chủ đề 4: Ước mơ hòa bình', song: 'Những ước mơ', theory: 'Giao hưởng số 9 (Beethoven) · NS Văn Ký · Nhạc cụ', ready: true, labTab: 'piano' },
+        { id: 'g6-c05', num: 5, term: 2, periods: 'Tiết 19–22', title: 'Chủ đề 5: Giai điệu quê hương', song: 'Mưa rơi (Dân ca Khơ Mú)', theory: 'Bài đọc nhạc số 3 · Giới thiệu Khèn & Sáo trúc', ready: true, labTab: 'recorder' },
+        { id: 'g6-c06', num: 6, term: 2, periods: 'Tiết 23–26', title: 'Chủ đề 6: Mẹ trong trái tim em', song: 'Chỉ có một trên đời', theory: 'Cung & nửa cung · NS Brahms (Lullaby) · Đọc nhạc 4', ready: true, labTab: 'piano' },
+        { id: 'g6-c07', num: 7, term: 2, periods: 'Tiết 28–31', title: 'Chủ đề 7: Âm nhạc nước ngoài', song: 'Hãy để mặt trời luôn chiếu sáng', theory: 'Dấu hóa (♯, ♭, ♮) · Auld Lang Syne · Đọc nhạc 5', ready: true, labTab: 'piano' },
+        { id: 'g6-c08', num: 8, term: 2, periods: 'Tiết 32–34', title: 'Chủ đề 8: Bác Hồ với thiếu nhi', song: 'Bác Hồ – Người cho em tất cả', theory: 'Như có Bác trong ngày đại thắng · Ôn tập cuối năm', ready: true, labTab: 'metronome' }
       ]
     },
     7: {
@@ -27,14 +27,14 @@ window.AmNhacCurriculum = {
       badge: 'Lớp 7 Bứt Phá · 35 Tiết (PL3)',
       description: 'Mở rộng kĩ năng đọc nhạc với nhịp lấy đà, dấu nhắc lại, kí hiệu tăng trường độ, nhịp độ & sắc thái cường độ cùng kho tàng dân ca vùng miền.',
       units: [
-        { id: 'g7-c01', num: 1, term: 1, periods: 'Tiết 1–4', title: 'Chủ đề 1: Ngày khai trường', song: 'Khai trường (Quỳnh Hợp)', theory: 'Nhịp lấy đà · Bài đọc nhạc số 1 · NS Trịnh Công Sơn', ready: false, labTab: 'metronome' },
-        { id: 'g7-c02', num: 2, term: 1, periods: 'Tiết 5–8', title: 'Chủ đề 2: Môi trường xanh', song: 'Vì cuộc sống tươi đẹp', theory: 'Nhạc cụ Recorder / Kèn phím · NS Hoàng Việt', ready: false, labTab: 'recorder' },
-        { id: 'g7-c03', num: 3, term: 1, periods: 'Tiết 10–13', title: 'Chủ đề 3: Thầy cô và mái trường', song: 'Nhớ ơn thầy cô', theory: 'Dấu nhắc lại, quay lại, khung thay đổi · Đọc nhạc 2', ready: false, labTab: 'piano' },
-        { id: 'g7-c04', num: 4, term: 1, periods: 'Tiết 14–17', title: 'Chủ đề 4: Giai điệu quê hương', song: 'Lí kéo chài (Dân ca Nam Bộ)', theory: 'Dân ca các vùng miền Việt Nam · Bài đọc nhạc số 3', ready: false, labTab: 'recorder' },
-        { id: 'g7-c05', num: 5, term: 2, periods: 'Tiết 19–22', title: 'Chủ đề 5: Nhịp điệu mùa xuân', song: 'Mùa xuân ơi', theory: 'Kí hiệu tăng trường độ · Cồng chiêng Tây Nguyên', ready: false, labTab: 'metronome' },
-        { id: 'g7-c06', num: 6, term: 2, periods: 'Tiết 23–26', title: 'Chủ đề 6: Âm nhạc nước ngoài', song: 'Santa Lucia (Dân ca Ý)', theory: 'Thuật ngữ nhịp độ & sắc thái · Đàn Cello & Contrabass', ready: false, labTab: 'osc' },
-        { id: 'g7-c07', num: 7, term: 2, periods: 'Tiết 28–31', title: 'Chủ đề 7: Cuộc sống tươi đẹp', song: 'Đời cho em những nốt nhạc vui', theory: 'NS P.I. Tchaikovsky (Chèo thuyền) · Đọc nhạc 5', ready: false, labTab: 'piano' },
-        { id: 'g7-c08', num: 8, term: 2, periods: 'Tiết 32–34', title: 'Chủ đề 8: Mùa hè của em', song: 'Mùa hè', theory: 'Nghe nhạc Hè về · Nhạc cụ · Ôn tập cuối năm', ready: false, labTab: 'piano' }
+        { id: 'g7-c01', num: 1, term: 1, periods: 'Tiết 1–4', title: 'Chủ đề 1: Ngày khai trường', song: 'Khai trường (Quỳnh Hợp)', theory: 'Nhịp lấy đà · Bài đọc nhạc số 1 · NS Trịnh Công Sơn', ready: true, labTab: 'metronome' },
+        { id: 'g7-c02', num: 2, term: 1, periods: 'Tiết 5–8', title: 'Chủ đề 2: Môi trường xanh', song: 'Vì cuộc sống tươi đẹp', theory: 'Nhạc cụ Recorder / Kèn phím · NS Hoàng Việt', ready: true, labTab: 'recorder' },
+        { id: 'g7-c03', num: 3, term: 1, periods: 'Tiết 10–13', title: 'Chủ đề 3: Thầy cô và mái trường', song: 'Nhớ ơn thầy cô', theory: 'Dấu nhắc lại, quay lại, khung thay đổi · Đọc nhạc 2', ready: true, labTab: 'piano' },
+        { id: 'g7-c04', num: 4, term: 1, periods: 'Tiết 14–17', title: 'Chủ đề 4: Giai điệu quê hương', song: 'Lí kéo chài (Dân ca Nam Bộ)', theory: 'Dân ca các vùng miền Việt Nam · Bài đọc nhạc số 3', ready: true, labTab: 'recorder' },
+        { id: 'g7-c05', num: 5, term: 2, periods: 'Tiết 19–22', title: 'Chủ đề 5: Nhịp điệu mùa xuân', song: 'Mùa xuân ơi', theory: 'Kí hiệu tăng trường độ · Cồng chiêng Tây Nguyên', ready: true, labTab: 'metronome' },
+        { id: 'g7-c06', num: 6, term: 2, periods: 'Tiết 23–26', title: 'Chủ đề 6: Âm nhạc nước ngoài', song: 'Santa Lucia (Dân ca Ý)', theory: 'Thuật ngữ nhịp độ & sắc thái · Đàn Cello & Contrabass', ready: true, labTab: 'osc' },
+        { id: 'g7-c07', num: 7, term: 2, periods: 'Tiết 28–31', title: 'Chủ đề 7: Cuộc sống tươi đẹp', song: 'Đời cho em những nốt nhạc vui', theory: 'NS P.I. Tchaikovsky (Chèo thuyền) · Đọc nhạc 5', ready: true, labTab: 'piano' },
+        { id: 'g7-c08', num: 8, term: 2, periods: 'Tiết 32–34', title: 'Chủ đề 8: Mùa hè của em', song: 'Mùa hè', theory: 'Nghe nhạc Hè về · Nhạc cụ · Ôn tập cuối năm', ready: true, labTab: 'piano' }
       ]
     },
     8: {
@@ -43,14 +43,14 @@ window.AmNhacCurriculum = {
       badge: 'Lớp 8 Nâng Cao · 35 Tiết (PL3)',
       description: 'Làm chủ gam trưởng – giọng Đô trưởng, gam thứ – giọng La thứ, nhịp 3/8, nhịp 6/8, đảo phách và di sản Dân ca Quan họ Bắc Ninh, Đàn nguyệt – Đàn tính.',
       units: [
-        { id: 'g8-c01', num: 1, term: 1, periods: 'Tiết 1–4', title: 'Chủ đề 1: Chào năm học mới', song: 'Chào năm học mới', theory: 'Gam trưởng, giọng Đô trưởng · Bài đọc nhạc số 1', ready: false, labTab: 'piano' },
-        { id: 'g8-c02', num: 2, term: 1, periods: 'Tiết 5–8', title: 'Chủ đề 2: Tôi yêu Việt Nam', song: 'Việt Nam ơi', theory: 'Dân ca Quan họ Bắc Ninh · Nhạc cụ Recorder/Kèn phím', ready: false, labTab: 'recorder' },
-        { id: 'g8-c03', num: 3, term: 1, periods: 'Tiết 10–13', title: 'Chủ đề 3: Hòa ca', song: 'Ngàn ước mơ Việt Nam', theory: 'Thể loại hợp xướng · Nhịp 3/8 · Bài đọc nhạc số 2', ready: false, labTab: 'metronome' },
-        { id: 'g8-c04', num: 4, term: 1, periods: 'Tiết 14–17', title: 'Chủ đề 4: Biển đảo quê hương', song: 'Nơi ấy Trường Sa', theory: 'Nghe nhạc Nơi đảo xa · Đàn Guitar & Ukulele', ready: false, labTab: 'piano' },
-        { id: 'g8-c05', num: 5, term: 2, periods: 'Tiết 19–22', title: 'Chủ đề 5: Chào xuân', song: 'Ngày Tết quê em', theory: 'NS Trần Hoàn (Mùa xuân nho nhỏ) · Nhịp 6/8', ready: false, labTab: 'metronome' },
-        { id: 'g8-c06', num: 6, term: 2, periods: 'Tiết 23–26', title: 'Chủ đề 6: Âm nhạc nước ngoài', song: 'Hát lên cho ngày mai', theory: 'Gam thứ, giọng La thứ · Trở về Surriento · Đọc nhạc 4', ready: false, labTab: 'piano' },
-        { id: 'g8-c07', num: 7, term: 2, periods: 'Tiết 28–31', title: 'Chủ đề 7: Giai điệu quê hương', song: 'Soi bóng bên hồ', theory: 'Đảo phách · Đàn nguyệt & Đàn tính · Đọc nhạc 5', ready: false, labTab: 'osc' },
-        { id: 'g8-c08', num: 8, term: 2, periods: 'Tiết 32–34', title: 'Chủ đề 8: Nhịp điệu mùa hè', song: 'Xôn xao mùa hè (Nghe nhạc)', theory: 'NS F. Chopin (Fantaisie Impromptu) · Tổng kết năm', ready: false, labTab: 'piano' }
+        { id: 'g8-c01', num: 1, term: 1, periods: 'Tiết 1–4', title: 'Chủ đề 1: Chào năm học mới', song: 'Chào năm học mới', theory: 'Gam trưởng, giọng Đô trưởng · Bài đọc nhạc số 1', ready: true, labTab: 'piano' },
+        { id: 'g8-c02', num: 2, term: 1, periods: 'Tiết 5–8', title: 'Chủ đề 2: Tôi yêu Việt Nam', song: 'Việt Nam ơi', theory: 'Dân ca Quan họ Bắc Ninh · Nhạc cụ Recorder/Kèn phím', ready: true, labTab: 'recorder' },
+        { id: 'g8-c03', num: 3, term: 1, periods: 'Tiết 10–13', title: 'Chủ đề 3: Hòa ca', song: 'Ngàn ước mơ Việt Nam', theory: 'Thể loại hợp xướng · Nhịp 3/8 · Bài đọc nhạc số 2', ready: true, labTab: 'metronome' },
+        { id: 'g8-c04', num: 4, term: 1, periods: 'Tiết 14–17', title: 'Chủ đề 4: Biển đảo quê hương', song: 'Nơi ấy Trường Sa', theory: 'Nghe nhạc Nơi đảo xa · Đàn Guitar & Ukulele', ready: true, labTab: 'piano' },
+        { id: 'g8-c05', num: 5, term: 2, periods: 'Tiết 19–22', title: 'Chủ đề 5: Chào xuân', song: 'Ngày Tết quê em', theory: 'NS Trần Hoàn (Mùa xuân nho nhỏ) · Nhịp 6/8', ready: true, labTab: 'metronome' },
+        { id: 'g8-c06', num: 6, term: 2, periods: 'Tiết 23–26', title: 'Chủ đề 6: Âm nhạc nước ngoài', song: 'Hát lên cho ngày mai', theory: 'Gam thứ, giọng La thứ · Trở về Surriento · Đọc nhạc 4', ready: true, labTab: 'piano' },
+        { id: 'g8-c07', num: 7, term: 2, periods: 'Tiết 28–31', title: 'Chủ đề 7: Giai điệu quê hương', song: 'Soi bóng bên hồ', theory: 'Đảo phách · Đàn nguyệt & Đàn tính · Đọc nhạc 5', ready: true, labTab: 'osc' },
+        { id: 'g8-c08', num: 8, term: 2, periods: 'Tiết 32–34', title: 'Chủ đề 8: Nhịp điệu mùa hè', song: 'Xôn xao mùa hè (Nghe nhạc)', theory: 'NS F. Chopin (Fantaisie Impromptu) · Tổng kết năm', ready: true, labTab: 'piano' }
       ]
     },
     9: {
@@ -59,14 +59,14 @@ window.AmNhacCurriculum = {
       badge: 'Lớp 9 Tỏa Sáng · 35 Tiết (PL3)',
       description: 'Hoàn thiện năng lực âm nhạc THCS với kiến thức về Quãng, Dịch giọng, Hợp âm Đô trưởng – La thứ, Nhã nhạc Cung đình Huế và biểu diễn tổng hợp.',
       units: [
-        { id: 'g9-c01', num: 1, term: 1, periods: 'Tiết 1–4', title: 'Chủ đề 1: Nối vòng tay lớn', song: 'Nối vòng tay lớn', theory: 'Sơ lược về quãng · Đọc nhạc 1 · NS Huy Du', ready: false, labTab: 'piano' },
-        { id: 'g9-c02', num: 2, term: 1, periods: 'Tiết 5–8', title: 'Chủ đề 2: Khát vọng tuổi trẻ', song: 'Bảy sắc cầu vồng', theory: 'Kèn Oboe & Kèn Cor · Nhạc cụ Recorder/Kèn phím', ready: false, labTab: 'recorder' },
-        { id: 'g9-c03', num: 3, term: 1, periods: 'Tiết 10–13', title: 'Chủ đề 3: Kỉ niệm dưới mái trường', song: 'Tháng năm học trò', theory: 'Sơ lược về dịch giọng · Thể loại nhạc đàn · Đọc nhạc 2', ready: false, labTab: 'piano' },
-        { id: 'g9-c04', num: 4, term: 1, periods: 'Tiết 14–17', title: 'Chủ đề 4: Giai điệu quê hương', song: 'Lí ngựa ô (Dân ca Nam Bộ)', theory: 'Nhã nhạc Cung đình Huế · Lí ngựa ô Trung Bộ', ready: false, labTab: 'metronome' },
-        { id: 'g9-c05', num: 5, term: 2, periods: 'Tiết 19–22', title: 'Chủ đề 5: Trái Đất xanh', song: 'Ngôi nhà của chúng ta', theory: 'Sơ lược về hợp âm · Bài đọc nhạc số 3', ready: false, labTab: 'piano' },
-        { id: 'g9-c06', num: 6, term: 2, periods: 'Tiết 23–26', title: 'Chủ đề 6: Tiếng hát hòa bình', song: 'Nụ cười', theory: 'Đàn đá & Đàn đáy · Nhạc cụ Recorder/Kèn phím', ready: false, labTab: 'osc' },
-        { id: 'g9-c07', num: 7, term: 2, periods: 'Tiết 28–31', title: 'Chủ đề 7: Âm nhạc nước ngoài', song: 'Donna Donna', theory: 'Hợp âm giọng C & Am · NS F. Schubert (Serenade)', ready: false, labTab: 'piano' },
-        { id: 'g9-c08', num: 8, term: 2, periods: 'Tiết 32–34', title: 'Chủ đề 8: Một thời để nhớ', song: 'Một thời để nhớ', theory: 'Khi tóc thầy bạc trắng · Ôn tập & biểu diễn cuối khóa', ready: false, labTab: 'piano' }
+        { id: 'g9-c01', num: 1, term: 1, periods: 'Tiết 1–4', title: 'Chủ đề 1: Nối vòng tay lớn', song: 'Nối vòng tay lớn', theory: 'Sơ lược về quãng · Đọc nhạc 1 · NS Huy Du', ready: true, labTab: 'piano' },
+        { id: 'g9-c02', num: 2, term: 1, periods: 'Tiết 5–8', title: 'Chủ đề 2: Khát vọng tuổi trẻ', song: 'Bảy sắc cầu vồng', theory: 'Kèn Oboe & Kèn Cor · Nhạc cụ Recorder/Kèn phím', ready: true, labTab: 'recorder' },
+        { id: 'g9-c03', num: 3, term: 1, periods: 'Tiết 10–13', title: 'Chủ đề 3: Kỉ niệm dưới mái trường', song: 'Tháng năm học trò', theory: 'Sơ lược về dịch giọng · Thể loại nhạc đàn · Đọc nhạc 2', ready: true, labTab: 'piano' },
+        { id: 'g9-c04', num: 4, term: 1, periods: 'Tiết 14–17', title: 'Chủ đề 4: Giai điệu quê hương', song: 'Lí ngựa ô (Dân ca Nam Bộ)', theory: 'Nhã nhạc Cung đình Huế · Lí ngựa ô Trung Bộ', ready: true, labTab: 'metronome' },
+        { id: 'g9-c05', num: 5, term: 2, periods: 'Tiết 19–22', title: 'Chủ đề 5: Trái Đất xanh', song: 'Ngôi nhà của chúng ta', theory: 'Sơ lược về hợp âm · Bài đọc nhạc số 3', ready: true, labTab: 'piano' },
+        { id: 'g9-c06', num: 6, term: 2, periods: 'Tiết 23–26', title: 'Chủ đề 6: Tiếng hát hòa bình', song: 'Nụ cười', theory: 'Đàn đá & Đàn đáy · Nhạc cụ Recorder/Kèn phím', ready: true, labTab: 'osc' },
+        { id: 'g9-c07', num: 7, term: 2, periods: 'Tiết 28–31', title: 'Chủ đề 7: Âm nhạc nước ngoài', song: 'Donna Donna', theory: 'Hợp âm giọng C & Am · NS F. Schubert (Serenade)', ready: true, labTab: 'piano' },
+        { id: 'g9-c08', num: 8, term: 2, periods: 'Tiết 32–34', title: 'Chủ đề 8: Một thời để nhớ', song: 'Một thời để nhớ', theory: 'Khi tóc thầy bạc trắng · Ôn tập & biểu diễn cuối khóa', ready: true, labTab: 'piano' }
       ]
     }
   },

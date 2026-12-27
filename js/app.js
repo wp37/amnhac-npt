@@ -429,8 +429,33 @@
   // =========================================================================
   // VIEW 3: HỌC LIỆU CHI TIẾT CHỦ ĐỀ (Lớp 6 CĐ 1 & CĐ 2)
   // =========================================================================
+  function getUnitDetail(unitId) {
+    if (Curriculum.unitDetails[unitId]) return Curriculum.unitDetails[unitId];
+    const mod = window.AllUnitModules && window.AllUnitModules[unitId];
+    if (!mod) return null;
+    const gradeNum = Number(unitId.slice(1, 2));
+    const meta = Curriculum.grades[gradeNum]?.units.find(u => u.id === unitId);
+    if (!meta) return null;
+    return {
+      isUniversal: true,
+      grade: gradeNum,
+      title: meta.title,
+      pages: `SGK Âm nhạc ${gradeNum} KNTT · PL3 ${meta.periods} · Nhịp ${mod.meter}`,
+      song: meta.song,
+      mod,
+      lessons: [
+        { id: `${unitId}-hat`, kicker: `Hát & Nhịp ${mod.meter}`, title: meta.song },
+        { id: `${unitId}-nghe`, kicker: 'Nghe & Thường thức', title: 'Cảm thụ & Nhật ký âm nhạc' },
+        { id: `${unitId}-lythuyet`, kicker: 'Lí thuyết & Đọc nhạc', title: mod.theoryTitle },
+        { id: `${unitId}-nhaccu`, kicker: 'Nhạc cụ thực hành', title: mod.instrument === 'recorder' ? 'Sáo Recorder 8 lỗ & Kèn phím' : 'Đàn Piano / Kèn phím Ảo' },
+        { id: `${unitId}-quiz`, kicker: 'Đánh giá chủ đề', title: `Trắc nghiệm ${meta.title.split(':')[0]}` }
+      ],
+      quiz: mod.quiz
+    };
+  }
+
   function openUnit(unitId, lessonId) {
-    const detail = Curriculum.unitDetails[unitId];
+    const detail = getUnitDetail(unitId);
     if (!detail) return renderGridView();
     state.grade = detail.grade;
     syncHeaderStats();
@@ -444,7 +469,7 @@
 
   function renderUnitWorkspace() {
     runCleanup();
-    const detail = Curriculum.unitDetails[activeUnitId];
+    const detail = getUnitDetail(activeUnitId);
     const unitMeta = Curriculum.grades[detail.grade].units.find(u => u.id === activeUnitId);
 
     mainEl.innerHTML = `
@@ -631,9 +656,84 @@
       `;
       Studio.mountRecorderLab(stage.querySelector('#mountStudio'));
       markDone();
-    } else if (lessonId === 'u1-quiz' || lessonId === 'u2-quiz') {
+    } else if (lessonId === 'u1-quiz' || lessonId === 'u2-quiz' || lessonId.endsWith('-quiz')) {
       renderQuiz(stage, bodyHtml, detail, activeUnitId);
       return;
+    } else if (detail.isUniversal) {
+      const m = detail.mod;
+      if (lessonId.endsWith('-hat')) {
+        stage.innerHTML = bodyHtml + `
+          <p class="stage-lead">${m.songInfo}</p>
+          <div class="info-grid">
+            <div class="info-box"><h4>Nhịp &amp; Tốc độ gợi ý</h4><p>Nhịp <strong>${m.meter}</strong> · Tốc độ khoảng <strong>${m.bpm} BPM</strong>. Kết hợp vỗ tay/thanh phách giữ đều phách mạnh – nhẹ.</p></div>
+            <div class="info-box"><h4>Thực hành trên lớp</h4><p>Bật máy giữ nhịp bên dưới, chọn đúng nhịp <strong>${m.meter}</strong> và luyện hát nối tiếp – hòa giọng theo tổ/nhóm.</p></div>
+          </div>
+          <div id="mountStudio"></div>
+        `;
+        Studio.mountMetronomeAndConducting(stage.querySelector('#mountStudio'), registerCleanup);
+        markDone();
+      } else if (lessonId.endsWith('-nghe')) {
+        const savedNote = state.journals[lessonId] || '';
+        stage.innerHTML = bodyHtml + `
+          <p class="stage-lead"><strong>${m.listenTitle}</strong></p>
+          <div class="info-box" style="margin-bottom:14px;">
+            <h4>Kiến thức cảm thụ &amp; Thường thức âm nhạc (SGK KNTT)</h4>
+            <p>${m.listenDesc}</p>
+          </div>
+          <label class="form-field">
+            <span>Nhật ký cảm thụ âm nhạc của em (tự động lưu trên máy):</span>
+            <textarea id="journalInput" rows="4" style="padding:12px;border-radius:12px;border:1px solid #cbd5e1;font-size:0.88rem;" placeholder="Viết 3–5 câu nêu cảm nhận của em về giai điệu, nhạc cụ hoặc thông điệp tác phẩm...">${savedNote}</textarea>
+          </label>
+          <p id="journalSaved" style="font-size:0.78rem;color:var(--success);font-weight:700;margin-top:6px;">${savedNote ? '✓ Đã lưu cảm nghĩ.' : ''}</p>
+        `;
+        const ta = stage.querySelector('#journalInput');
+        ta.addEventListener('input', () => {
+          state.journals[lessonId] = ta.value;
+          saveState();
+          stage.querySelector('#journalSaved').textContent = '✓ Đã tự động lưu trên trình duyệt.';
+          if (ta.value.trim().length > 10) markDone();
+        });
+      } else if (lessonId.endsWith('-lythuyet')) {
+        stage.innerHTML = bodyHtml + `
+          <p class="stage-lead">${m.theoryDesc}</p>
+          <div class="studio-controls" style="margin-bottom:10px;">
+            <button type="button" class="btn-primary js-play-umel" style="flex:0 0 auto;">▶ Nghe giai điệu mẫu (${m.meter})</button>
+            <button type="button" class="btn-ghost js-stop-umel" style="flex:0 0 auto;">⏹ Dừng</button>
+          </div>
+          <div class="staff-box" id="uStaffWrap"></div>
+        `;
+        const wrap = stage.querySelector('#uStaffWrap');
+        const draw = (ai = -1) => {
+          wrap.innerHTML = Notation.renderStaffSVG(m.melody, { timeSig: m.meter, showVi: true, showLatin: true, activeIndex: ai });
+          wrap.querySelectorAll('.staff-note').forEach(g => {
+            g.addEventListener('click', () => {
+              const i = Number(g.dataset.idx);
+              Audio.playNoteOnce(m.melody[i].note, 0.55, 'piano', 0.38);
+              draw(i);
+            });
+          });
+        };
+        draw();
+        stage.querySelector('.js-play-umel').addEventListener('click', () => {
+          Audio.playSequence(m.melody, m.bpm, 'piano', (i) => draw(i), () => draw(-1));
+        });
+        stage.querySelector('.js-stop-umel').addEventListener('click', () => {
+          Audio.stopAllScheduled();
+          draw(-1);
+        });
+        markDone();
+      } else if (lessonId.endsWith('-nhaccu')) {
+        stage.innerHTML = bodyHtml + `
+          <p class="stage-lead">Thực hành nhạc cụ trực tiếp trên màn hình (bấm chuột, chạm điện thoại hoặc bàn phím máy tính A–K / W–U).</p>
+          <div id="mountStudio"></div>
+        `;
+        if (m.instrument === 'recorder') {
+          Studio.mountRecorderLab(stage.querySelector('#mountStudio'));
+        } else {
+          Studio.mountPiano(stage.querySelector('#mountStudio'), registerCleanup, { showDynamics: true });
+        }
+        markDone();
+      }
     }
 
     appendStageFooter(stage, detail, idx);
@@ -831,7 +931,7 @@
       openGradeQuiz(state.grade);
     } else if (labParam) {
       openLab(labParam);
-    } else if (unitParam && Curriculum.unitDetails[unitParam]) {
+    } else if (unitParam && getUnitDetail(unitParam)) {
       openUnit(unitParam);
     } else {
       renderGridView();
