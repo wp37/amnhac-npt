@@ -107,20 +107,20 @@ window.MusicNotation = (() => {
     const holes = noteInfo.holes || { thumb: true, h1: false, h2: false, h3: false };
     const fill = (closed) => (closed ? '#0f172a' : '#f8fafc');
     return `
-      <svg viewBox="0 0 180 260" width="160" height="230" role="img" aria-label="Sơ đồ thế bấm Sáo Recorder nốt ${noteInfo.vi}">
-        <rect x="74" y="14" width="32" height="232" rx="14" fill="#f5e6cc" stroke="#92400e" stroke-width="2"/>
-        <rect x="70" y="54" width="40" height="8" rx="3" fill="#d97706"/>
-        <rect x="70" y="176" width="40" height="8" rx="3" fill="#d97706"/>
+      <svg viewBox="0 0 245 260" width="235" height="248" style="max-width:100%;height:auto;" role="img" aria-label="Sơ đồ thế bấm Sáo Recorder nốt ${noteInfo.vi}">
+        <rect x="80" y="14" width="32" height="232" rx="14" fill="#f5e6cc" stroke="#92400e" stroke-width="2"/>
+        <rect x="76" y="54" width="40" height="8" rx="3" fill="#d97706"/>
+        <rect x="76" y="176" width="40" height="8" rx="3" fill="#d97706"/>
         <circle cx="42" cy="88" r="10" fill="${fill(holes.thumb)}" stroke="#0f172a" stroke-width="2"/>
-        <text x="42" y="112" text-anchor="middle" font-size="10" fill="#cbd5e1" font-weight="700">Lỗ 0 (Cái)</text>
-        <circle cx="90" cy="88" r="9.5" fill="${fill(holes.h1)}" stroke="#0f172a" stroke-width="2"/>
-        <text x="134" y="92" font-size="11" fill="#e2e8f0" font-weight="700">Lỗ 1 (Trỏ)</text>
-        <circle cx="90" cy="118" r="9.5" fill="${fill(holes.h2)}" stroke="#0f172a" stroke-width="2"/>
-        <text x="134" y="122" font-size="11" fill="#e2e8f0" font-weight="700">Lỗ 2 (Giữa)</text>
-        <circle cx="90" cy="148" r="9.5" fill="${fill(holes.h3)}" stroke="#0f172a" stroke-width="2"/>
-        <text x="134" y="152" font-size="11" fill="#e2e8f0" font-weight="700">Lỗ 3 (Áp út)</text>
-        <circle cx="90" cy="198" r="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
-        <circle cx="90" cy="218" r="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="42" y="112" text-anchor="middle" font-size="10.5" fill="#cbd5e1" font-weight="700">Lỗ 0 (Cái)</text>
+        <circle cx="96" cy="88" r="9.5" fill="${fill(holes.h1)}" stroke="#0f172a" stroke-width="2"/>
+        <text x="126" y="92" font-size="11.5" fill="#e2e8f0" font-weight="700">Lỗ 1 (Trỏ)</text>
+        <circle cx="96" cy="118" r="9.5" fill="${fill(holes.h2)}" stroke="#0f172a" stroke-width="2"/>
+        <text x="126" y="122" font-size="11.5" fill="#e2e8f0" font-weight="700">Lỗ 2 (Giữa)</text>
+        <circle cx="96" cy="148" r="9.5" fill="${fill(holes.h3)}" stroke="#0f172a" stroke-width="2"/>
+        <text x="126" y="152" font-size="11.5" fill="#e2e8f0" font-weight="700">Lỗ 3 (Áp út)</text>
+        <circle cx="96" cy="198" r="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+        <circle cx="96" cy="218" r="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
       </svg>
     `;
   }
@@ -160,23 +160,23 @@ window.MusicNotation = (() => {
     }
     // 4/4 (Mạnh ↓ - Nhẹ ← - Mạnh vừa → - Nhẹ ↑)
     return `
-      <svg viewBox="0 0 240 175" width="225" height="165" role="img" aria-label="Sơ đồ đánh nhịp 4/4">
-        <line x1="120" y1="24" x2="120" y2="142" stroke="${activeBeat === 1 ? '#f59e0b' : '#64748b'}" stroke-width="${activeBeat === 1 ? '4' : '2.2'}"/>
-        <line x1="120" y1="142" x2="46" y2="100" stroke="${activeBeat === 2 ? '#38bdf8' : '#64748b'}" stroke-width="${activeBeat === 2 ? '4' : '2.2'}"/>
-        <line x1="46" y1="100" x2="194" y2="100" stroke="${activeBeat === 3 ? '#fb7185' : '#64748b'}" stroke-width="${activeBeat === 3 ? '4' : '2.2'}"/>
-        <line x1="194" y1="100" x2="120" y2="24" stroke="${activeBeat === 4 ? '#34d399' : '#64748b'}" stroke-width="${activeBeat === 4 ? '4' : '2.2'}"/>
-        <circle cx="120" cy="142" r="${activeBeat === 1 ? '13' : '10.5'}" fill="${activeBeat === 1 ? '#f59e0b' : '#334155'}"/>
-        <text x="120" y="146" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">1</text>
-        <text x="95" y="166" font-size="10" fill="#fde68a" font-weight="700">Mạnh ↓</text>
-        <circle cx="46" cy="100" r="${activeBeat === 2 ? '13' : '10.5'}" fill="${activeBeat === 2 ? '#38bdf8' : '#334155'}"/>
-        <text x="46" y="104" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">2</text>
-        <text x="14" y="84" font-size="10" fill="#bae6fd" font-weight="700">Nhẹ ←</text>
-        <circle cx="194" cy="100" r="${activeBeat === 3 ? '13' : '10.5'}" fill="${activeBeat === 3 ? '#fb7185' : '#334155'}"/>
-        <text x="194" y="104" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">3</text>
-        <text x="166" y="84" font-size="10" fill="#fecdd3" font-weight="700">Mạnh vừa →</text>
-        <circle cx="120" cy="24" r="${activeBeat === 4 ? '13' : '10.5'}" fill="${activeBeat === 4 ? '#34d399' : '#334155'}"/>
-        <text x="120" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">4</text>
-        <text x="138" y="28" font-size="10" fill="#a7f3d0" font-weight="700">Nhẹ ↑</text>
+      <svg viewBox="0 0 270 178" width="250" height="165" style="max-width:100%;height:auto;" role="img" aria-label="Sơ đồ đánh nhịp 4/4">
+        <line x1="125" y1="24" x2="125" y2="142" stroke="${activeBeat === 1 ? '#f59e0b' : '#64748b'}" stroke-width="${activeBeat === 1 ? '4' : '2.2'}"/>
+        <line x1="125" y1="142" x2="50" y2="100" stroke="${activeBeat === 2 ? '#38bdf8' : '#64748b'}" stroke-width="${activeBeat === 2 ? '4' : '2.2'}"/>
+        <line x1="50" y1="100" x2="196" y2="100" stroke="${activeBeat === 3 ? '#fb7185' : '#64748b'}" stroke-width="${activeBeat === 3 ? '4' : '2.2'}"/>
+        <line x1="196" y1="100" x2="125" y2="24" stroke="${activeBeat === 4 ? '#34d399' : '#64748b'}" stroke-width="${activeBeat === 4 ? '4' : '2.2'}"/>
+        <circle cx="125" cy="142" r="${activeBeat === 1 ? '13' : '10.5'}" fill="${activeBeat === 1 ? '#f59e0b' : '#334155'}"/>
+        <text x="125" y="146" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">1</text>
+        <text x="100" y="168" font-size="10.5" fill="#fde68a" font-weight="700">Mạnh ↓</text>
+        <circle cx="50" cy="100" r="${activeBeat === 2 ? '13' : '10.5'}" fill="${activeBeat === 2 ? '#38bdf8' : '#334155'}"/>
+        <text x="50" y="104" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">2</text>
+        <text x="16" y="82" font-size="10.5" fill="#bae6fd" font-weight="700">Nhẹ ←</text>
+        <circle cx="196" cy="100" r="${activeBeat === 3 ? '13' : '10.5'}" fill="${activeBeat === 3 ? '#fb7185' : '#334155'}"/>
+        <text x="196" y="104" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">3</text>
+        <text x="170" y="82" font-size="10.5" fill="#fecdd3" font-weight="700">Mạnh vừa →</text>
+        <circle cx="125" cy="24" r="${activeBeat === 4 ? '13' : '10.5'}" fill="${activeBeat === 4 ? '#34d399' : '#334155'}"/>
+        <text x="125" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">4</text>
+        <text x="144" y="28" font-size="10.5" fill="#a7f3d0" font-weight="700">Nhẹ ↑</text>
       </svg>
     `;
   }
