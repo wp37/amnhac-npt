@@ -48,13 +48,13 @@ window.AllUnitModules = {
     ]
   },
   'g6-c06': {
-    meter: '3/4', bpm: 84, instrument: 'piano',
+    meter: '3/4', bpm: 84, instrument: 'piano', pickupBeats: 1,
     songInfo: 'Bài hát "Chỉ có một trên đời" (Trương Quang Lục), giai điệu tha thiết, dạt dào tình mẫu tử.',
     listenTitle: 'Nhạc sĩ Johannes Brahms & Khúc hát ru (Lullaby)',
     listenDesc: 'Thưởng thức bản "Lullaby" (Wiegenlied) êm dịu ở nhịp 3/4 của nhà soạn nhạc người Đức Johannes Brahms.',
     theoryTitle: 'Cung và Nửa cung · Bài đọc nhạc số 4 · Recorder Rê₂ (D5)',
     theoryDesc: 'Cung (1 cung) và nửa cung (1/2 cung) là đơn vị đo khoảng cách cao độ. Giữa Mi–Pha (E–F) và Si–Đô (B–C) là nửa cung tự nhiên; các bậc liền kề còn lại cách nhau 1 cung.',
-    melody: [{ note: 'E4', beats: 1 }, { note: 'E4', beats: 1 }, { note: 'G4', beats: 2, barAfter: true }, { note: 'E4', beats: 1 }, { note: 'G4', beats: 1 }, { note: 'C5', beats: 2 }],
+    melody: [{ note: 'E4', beats: 0.5 }, { note: 'E4', beats: 0.5, barAfter: true }, { note: 'G4', beats: 1.5 }, { note: 'E4', beats: 0.5 }, { note: 'E4', beats: 1, barAfter: true }, { note: 'G4', beats: 2 }, { note: 'E4', beats: 0.5 }, { note: 'G4', beats: 0.5, barAfter: true }, { note: 'C5', beats: 1 }, { note: 'B4', beats: 1.5 }, { note: 'A4', beats: 0.5, barAfter: true }, { note: 'A4', beats: 1 }, { note: 'G4', beats: 1 }],
     quiz: [
       { q: 'Hai cặp bậc âm tự nhiên nào cách nhau nửa cung (1/2 cung)?', opts: ['Đô–Rê và Mi–Pha', 'Mi–Pha và Si–Đô', 'Pha–Son và La–Si', 'Rê–Mi và Son–La'], ans: 1, exp: 'Mi–Pha (E–F) và Si–Đô (B–C) không có phím đen ở giữa nên cách nhau 1/2 cung.' },
       { q: 'Tác phẩm "Lullaby" (Khúc hát ru) nổi tiếng là của nhạc sĩ nào?', opts: ['W.A. Mozart', 'L.v. Beethoven', 'Johannes Brahms', 'Johann Strauss II'], ans: 2, exp: 'Johannes Brahms (Đức) sáng tác bản Lullaby ở nhịp 3/4 vô cùng dịu dàng.' },
@@ -68,7 +68,7 @@ window.AllUnitModules = {
     listenDesc: 'Cảm nhận giai điệu ngũ cung ấm áp của bài hát truyền thống nổi tiếng toàn cầu thường vang lên trong dịp đón năm mới và chia tay.',
     theoryTitle: 'Các bậc chuyển hóa & Dấu hóa (♯ Thăng, ♭ Giáng, ♮ Bình)',
     theoryDesc: 'Dấu thăng (♯) nâng cao nốt lên 1/2 cung; Dấu giáng (♭) hạ thấp nốt xuống 1/2 cung; Dấu bình (♮) hủy bỏ hiệu lực của dấu thăng/giáng trước đó.',
-    melody: [{ note: 'C4', beats: 1 }, { note: 'F4', beats: 1.5 }, { note: 'F4', beats: 0.5 }, { note: 'F4', beats: 1, barAfter: true }, { note: 'A4', beats: 1 }, { note: 'G4', beats: 1.5 }, { note: 'F4', beats: 0.5 }, { note: 'G4', beats: 1 }],
+    melody: [{ note: 'G4', beats: 1 }, { note: 'F#4', beats: 1 }, { note: 'G4', beats: 1 }, { note: 'A4', beats: 1, barAfter: true }, { note: 'G4', beats: 1 }, { note: 'F4', accidental: 'n', beats: 1 }, { note: 'E4', beats: 1 }, { note: 'D4', beats: 1, barAfter: true }, { note: 'C4', beats: 1 }, { note: 'E4', beats: 1 }, { note: 'Bb4', beats: 1 }, { note: 'A4', beats: 1, barAfter: true }, { note: 'G4', beats: 2 }, { note: 'C5', beats: 2 }],
     quiz: [
       { q: 'Dấu hóa nào có tác dụng hạ thấp cao độ của nốt nhạc xuống nửa cung?', opts: ['Dấu thăng (♯)', 'Dấu giáng (♭)', 'Dấu bình (♮)', 'Dấu chấm dôi (.)'], ans: 1, exp: 'Dấu giáng (♭) hạ thấp cao độ xuống 1/2 cung; dấu thăng (♯) nâng cao 1/2 cung.' },
       { q: 'Tác dụng của dấu bình (♮) là gì?', opts: ['Nâng cao 1 cung', 'Hủy bỏ hiệu lực dấu thăng/giáng, đưa nốt về cao độ tự nhiên', 'Kéo dài nốt nhạc', 'Báo hiệu kết bài'], ans: 1, exp: 'Dấu bình (♮) trả nốt nhạc về cao độ gốc ban đầu.' },
@@ -92,13 +92,13 @@ window.AllUnitModules = {
 
   // ========================== LỚP 7 (CĐ 1 – 8) ==========================
   'g7-c01': {
-    meter: '2/4', bpm: 96, instrument: 'piano',
+    meter: '2/4', bpm: 96, instrument: 'piano', pickupBeats: 1,
     songInfo: 'Bài hát "Khai trường" (Quỳnh Hợp), nhịp 2/4, giai điệu rộn rã, hân hoan chào đón năm học mới.',
     listenTitle: 'Nhạc sĩ Trịnh Công Sơn & ca khúc "Tuổi đời mênh mông"',
     listenDesc: 'Tìm hiểu cuộc đời, phong cách âm nhạc giàu chất thơ của nhạc sĩ Trịnh Công Sơn và cảm thụ vẻ đẹp trong sáng của ca khúc "Tuổi đời mênh mông".',
     theoryTitle: 'Lí thuyết: Nhịp lấy đà & Bài đọc nhạc số 1',
-    theoryDesc: 'Nhịp lấy đà là ô nhịp mở đầu bản nhạc chưa đủ số phách quy định, thường rơi vào phách nhẹ để tạo đà vào phách mạnh ô nhịp kế tiếp.',
-    melody: [{ note: 'G4', beats: 1, barAfter: true }, { note: 'C5', beats: 1 }, { note: 'B4', beats: 1, barAfter: true }, { note: 'A4', beats: 1 }, { note: 'G4', beats: 1, barAfter: true }, { note: 'A4', beats: 1 }, { note: 'B4', beats: 1, barAfter: true }, { note: 'C5', beats: 2 }],
+    theoryDesc: 'Nhịp lấy đà là ô nhịp mở đầu bản nhạc chưa đủ số phách quy định, thường rơi vào phách nhẹ để tạo đà vào phách mạnh ô nhịp kế tiếp (ô cuối bù phần phách còn thiếu).',
+    melody: [{ note: 'G4', beats: 1, barAfter: true }, { note: 'C5', beats: 1 }, { note: 'B4', beats: 1, barAfter: true }, { note: 'A4', beats: 1 }, { note: 'G4', beats: 1, barAfter: true }, { note: 'A4', beats: 1 }, { note: 'B4', beats: 1, barAfter: true }, { note: 'C5', beats: 1 }],
     quiz: [
       { q: 'Nhịp lấy đà là gì?', opts: ['Ô nhịp đầu tiên thiếu phách so với số chỉ nhịp', 'Ô nhịp có tốc độ rất nhanh', 'Ô nhịp cuối cùng không có nốt', 'Ô nhịp chỉ có dấu lặng'], ans: 0, exp: 'Nhịp lấy đà là ô nhịp đầu không đủ số phách, thường nằm ở phách nhẹ.' },
       { q: 'Ai là tác giả ca khúc "Tuổi đời mênh mông"?', opts: ['Trịnh Công Sơn', 'Hoàng Việt', 'Quỳnh Hợp', 'Văn Ký'], ans: 0, exp: 'Ca khúc "Tuổi đời mênh mông" do nhạc sĩ Trịnh Công Sơn sáng tác.' },
@@ -120,7 +120,7 @@ window.AllUnitModules = {
     ]
   },
   'g7-c03': {
-    meter: '3/4', bpm: 90, instrument: 'piano',
+    meter: '3/4', bpm: 90, instrument: 'piano', repeatEnd: true,
     songInfo: 'Bài hát "Nhớ ơn thầy cô" (Nguyễn Ngọc Thiện), nhịp điệu vui tươi, tình cảm chân thành tri ân thầy cô.',
     listenTitle: 'Thường thức âm nhạc: Một số thể loại ca khúc',
     listenDesc: 'Phân biệt các thể loại ca khúc quen thuộc: ca khúc thiếu nhi, ca khúc trữ tình, ca khúc hành khúc, ca khúc lao động – sinh hoạt.',
@@ -168,7 +168,7 @@ window.AllUnitModules = {
     listenDesc: 'Hai nhạc cụ cỡ lớn thuộc bộ dây kéo (Strings) trong dàn nhạc giao hưởng, tạo nền bè trầm ấm áp và uy nghi.',
     theoryTitle: 'Thuật ngữ về nhịp độ (Allegro, Moderato, Andante) & Sắc thái (p, mf, f, cresc.)',
     theoryDesc: 'Allegro (nhanh vui), Moderato (vừa phải), Andante (thong thả); p (nhẹ), mf (mạnh vừa), f (mạnh), cresc. (mạnh dần), dim. (nhẹ dần).',
-    melody: [{ note: 'G4', beats: 1 }, { note: 'G4', beats: 1 }, { note: 'C5', beats: 1, barAfter: true }, { note: 'C5', beats: 1.5 }, { note: 'B4', beats: 0.5 }, { note: 'B4', beats: 1, barAfter: true }, { note: 'F4', beats: 1 }, { note: 'F4', beats: 1 }, { note: 'A4', beats: 1 }],
+    melody: [{ note: 'G4', beats: 1 }, { note: 'G4', beats: 1.5 }, { note: 'C5', beats: 0.5, barAfter: true }, { note: 'C5', beats: 1 }, { note: 'B4', beats: 2, barAfter: true }, { note: 'F4', beats: 1 }, { note: 'F4', beats: 1.5 }, { note: 'A4', beats: 0.5, barAfter: true }, { note: 'A4', beats: 1 }, { note: 'G4', beats: 2 }],
     quiz: [
       { q: 'Bài dân ca "Santa Lucia" có xuất xứ từ quốc gia nào?', opts: ['Ý (Italia)', 'Nga', 'Anh', 'Tây Ban Nha'], ans: 0, exp: 'Santa Lucia là bài dân ca nổi tiếng của vùng Naples, nước Ý.' },
       { q: 'Kí hiệu "cresc." (crescendo) trong bản nhạc yêu cầu người biểu diễn làm gì?', opts: ['Hát/đàn mạnh dần lên', 'Hát nhỏ dần', 'Dừng đột ngột', 'Tăng gấp đôi tốc độ'], ans: 0, exp: 'Crescendo nghĩa là tăng dần cường độ (mạnh dần lên).' },
@@ -234,7 +234,7 @@ window.AllUnitModules = {
     ]
   },
   'g8-c03': {
-    meter: '3/4', bpm: 108, instrument: 'piano',
+    meter: '3/8', bpm: 120, instrument: 'piano',
     songInfo: 'Bài hát "Ngàn ước mơ Việt Nam", thể hiện khát vọng vươn lên và tinh thần đoàn kết thế hệ trẻ.',
     listenTitle: 'Thường thức âm nhạc: Thể loại Hợp xướng',
     listenDesc: 'Hợp xướng là hình thức hát tập thể nhiều bè (thường 4 bè: Soprano, Alto, Tenor, Bass) có hoặc không có nhạc đệm (A cappella).',
@@ -262,13 +262,13 @@ window.AllUnitModules = {
     ]
   },
   'g8-c05': {
-    meter: '3/4', bpm: 112, instrument: 'piano',
+    meter: '6/8', bpm: 132, instrument: 'piano',
     songInfo: 'Bài hát "Ngày Tết quê em" (Từ Huy), nhịp điệu tưng bừng, rộn rã không khí Tết cổ truyền.',
     listenTitle: 'Nhạc sĩ Trần Hoàn & ca khúc "Mùa xuân nho nhỏ"',
     listenDesc: 'Tìm hiểu cuộc đời nhạc sĩ Trần Hoàn và vẻ đẹp thanh tao, sâu lắng của ca khúc "Mùa xuân nho nhỏ" (phổ thơ Thanh Hải).',
     theoryTitle: 'Lí thuyết: Nhịp 6/8 & Bài đọc nhạc số 3',
     theoryDesc: 'Nhịp 6/8 gồm 6 phách móc đơn (chia 2 nhóm 3): phách 1 mạnh, phách 4 mạnh vừa, các phách 2, 3, 5, 6 nhẹ — tạo cảm giác dập dìu, mềm mại.',
-    melody: [{ note: 'C4', beats: 1 }, { note: 'E4', beats: 1 }, { note: 'G4', beats: 1, barAfter: true }, { note: 'A4', beats: 1 }, { note: 'G4', beats: 1 }, { note: 'E4', beats: 1 }],
+    melody: [{ note: 'C4', beats: 1 }, { note: 'E4', beats: 1 }, { note: 'G4', beats: 1 }, { note: 'A4', beats: 1 }, { note: 'G4', beats: 1 }, { note: 'E4', beats: 1, barAfter: true }, { note: 'D4', beats: 2 }, { note: 'E4', beats: 1 }, { note: 'C4', beats: 3 }],
     quiz: [
       { q: 'Nhịp 6/8 gồm bao nhiêu phách trong mỗi ô nhịp và trọng âm rơi vào phách nào?', opts: ['6 phách móc đơn: phách 1 mạnh, phách 4 mạnh vừa', '6 phách đen: phách 1 mạnh', '3 phách móc đơn', '4 phách đen'], ans: 0, exp: 'Nhịp 6/8 là nhịp ghép (3/8 + 3/8): phách 1 mạnh, phách 4 mạnh vừa.' },
       { q: 'Ca khúc "Mùa xuân nho nhỏ" do nhạc sĩ nào phổ nhạc từ thơ Thanh Hải?', opts: ['Trần Hoàn', 'Phạm Tuyên', 'Trịnh Công Sơn', 'Văn Ký'], ans: 0, exp: 'Nhạc sĩ Trần Hoàn phổ nhạc bài thơ "Mùa xuân nho nhỏ" của nhà thơ Thanh Hải.' },
@@ -382,7 +382,7 @@ window.AllUnitModules = {
     listenDesc: 'Cảm nhận bức tranh thiên nhiên rực rỡ, tiếng chim hót và suối reo qua tổ khúc violin "Bốn mùa" (The Four Seasons).',
     theoryTitle: 'Lí thuyết: Sơ lược về Hợp âm & Bài đọc nhạc số 3',
     theoryDesc: 'Hợp âm là sự vang lên đồng thời từ 3 âm trở lên xếp chồng theo quãng 3. Hợp âm ba gồm âm gốc (1), âm ba (3) và âm năm (5) — ví dụ C = Đô–Mi–Son.',
-    melody: [{ note: 'C4', beats: 1, chord: ['C4', 'E4', 'G4'] }, { note: 'E4', beats: 1 }, { note: 'G4', beats: 1 }, { note: 'C5', beats: 1, barAfter: true }, { note: 'F4', beats: 1, chord: ['F4', 'A4', 'C5'] }, { note: 'A4', beats: 1 }, { note: 'G4', beats: 2, chord: ['G4', 'B4', 'D5'] }],
+    melody: [{ note: 'C4', beats: 1, chord: ['C4', 'E4', 'G4'], chordLabel: 'C' }, { note: 'E4', beats: 1 }, { note: 'G4', beats: 1 }, { note: 'C5', beats: 1, barAfter: true }, { note: 'F4', beats: 1, chord: ['F4', 'A4', 'C5'], chordLabel: 'F' }, { note: 'A4', beats: 1 }, { note: 'G4', beats: 2, chord: ['G4', 'B4', 'D5'], chordLabel: 'G' }],
     quiz: [
       { q: 'Hợp âm là sự vang lên đồng thời của ít nhất mấy âm thanh?', opts: ['Từ 3 âm trở lên', 'Chỉ 1 âm', '2 âm', '10 âm'], ans: 0, exp: 'Hợp âm gồm từ 3 âm trở lên vang đồng thời, thường sắp xếp theo quãng 3.' },
       { q: 'Hợp âm ba Đô trưởng (C) gồm 3 nốt nhạc nào?', opts: ['Đô – Mi – Son', 'Đô – Rê – Mi', 'Đô – Pha – La', 'La – Đô – Mi'], ans: 0, exp: 'Xếp chồng quãng 3 từ Đô: Đô (1) – Mi (3) – Son (5).' },
@@ -410,7 +410,7 @@ window.AllUnitModules = {
     listenDesc: 'Thưởng thức vẻ đẹp lãng mạn, mượt mà của "Serenade" — kiệt tác của nhà soạn nhạc người Áo Franz Schubert.',
     theoryTitle: 'Một số hợp âm của giọng Đô trưởng (C, F, G) & giọng La thứ (Am, Dm, E)',
     theoryDesc: 'Ba hợp âm chính (bậc I – IV – V): Giọng Đô trưởng gồm C – F – G; Giọng La thứ gồm Am – Dm – E (hoặc Em). Ứng dụng đệm hát cơ bản.',
-    melody: [{ note: 'E4', beats: 1, chord: ['A3', 'C4', 'E4'] }, { note: 'A4', beats: 1 }, { note: 'B4', beats: 1 }, { note: 'C5', beats: 1, barAfter: true }, { note: 'B4', beats: 1, chord: ['G4', 'B4', 'D5'] }, { note: 'A4', beats: 1 }, { note: 'E4', beats: 2, chord: ['A3', 'C4', 'E4'] }],
+    melody: [{ note: 'E4', beats: 1, chord: ['A3', 'C4', 'E4'], chordLabel: 'Am' }, { note: 'A4', beats: 1 }, { note: 'B4', beats: 1 }, { note: 'C5', beats: 1, barAfter: true }, { note: 'B4', beats: 1, chord: ['G4', 'B4', 'D5'], chordLabel: 'G' }, { note: 'A4', beats: 1 }, { note: 'E4', beats: 2, chord: ['A3', 'C4', 'E4'], chordLabel: 'Am' }],
     quiz: [
       { q: 'Ba hợp âm chính (bậc I – IV – V) của giọng Đô trưởng là gì?', opts: ['C – F – G', 'Am – Dm – Em', 'C – D – E', 'G – A – B'], ans: 0, exp: 'Bậc I là Đô trưởng (C), bậc IV là Pha trưởng (F), bậc V là Son trưởng (G).' },
       { q: 'Hợp âm La thứ (Am) gồm 3 nốt nhạc nào?', opts: ['La – Đô – Mi', 'La – Rê – Pha', 'Son – Si – Rê', 'Đô – Mi – Son'], ans: 0, exp: 'Hợp âm Am = A (La) – C (Đô) – E (Mi).' },
@@ -424,7 +424,7 @@ window.AllUnitModules = {
     listenDesc: 'Lắng đọng tình cảm tri ân thầy cô và tự tin vận dụng toàn bộ kiến thức – kĩ năng âm nhạc 6, 7, 8, 9 vào biểu diễn tập thể.',
     theoryTitle: 'Ôn tập cuối khóa THCS & Biểu diễn tổng hợp',
     theoryDesc: 'Tổng hợp hệ thống kiến thức 4 năm THCS: Nhịp phách, Gam trưởng – thứ, Quãng, Dịch giọng, Hợp âm C & Am và Thực hành Nhạc cụ.',
-    melody: [{ note: 'C4', beats: 1, chord: ['C4', 'E4', 'G4'] }, { note: 'E4', beats: 1 }, { note: 'G4', beats: 1 }, { note: 'A4', beats: 1, barAfter: true }, { note: 'G4', beats: 1, chord: ['G4', 'B4', 'D5'] }, { note: 'E4', beats: 1 }, { note: 'C4', beats: 2, chord: ['C4', 'E4', 'G4'] }],
+    melody: [{ note: 'C4', beats: 1, chord: ['C4', 'E4', 'G4'], chordLabel: 'C' }, { note: 'E4', beats: 1 }, { note: 'G4', beats: 1 }, { note: 'A4', beats: 1, barAfter: true }, { note: 'G4', beats: 1, chord: ['G4', 'B4', 'D5'], chordLabel: 'G' }, { note: 'E4', beats: 1 }, { note: 'C4', beats: 2, chord: ['C4', 'E4', 'G4'], chordLabel: 'C' }],
     quiz: [
       { q: 'Kiến thức nào giúp em đệm đàn cơ bản cho ca khúc viết ở giọng Đô trưởng?', opts: ['Bộ 3 hợp âm chính C – F – G', 'Chỉ dùng 1 nốt duy nhất', 'Không cần giữ nhịp', 'Chỉ cần dấu lặng'], ans: 0, exp: 'Ba hợp âm chính I – IV – V (C – F – G) là nền tảng để đệm hầu hết ca khúc giọng Đô trưởng.' },
       { q: 'Khi muốn chuyển bài hát sang cao độ phù hợp hơn với giọng của lớp, ta áp dụng kĩ thuật gì?', opts: ['Dịch giọng', 'Đảo phách', 'Nhịp lấy đà', 'Tăng trường độ'], ans: 0, exp: 'Dịch giọng đưa toàn bộ giai điệu lên/xuống phù hợp tầm cữ người hát.' },

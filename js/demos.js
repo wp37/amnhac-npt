@@ -108,16 +108,17 @@ window.SongDemos = (() => {
         unit: 'Chủ đề 1 · Nhịp lấy đà',
         title: 'Mẫu thực hành Nhịp lấy đà 2/4 (Bài đọc nhạc số 1)',
         meter: '2/4',
+        pickupBeats: 1,
         bpm: 92,
         defaultMode: 'keyboard',
         instruments: ['keyboard', 'recorder'],
-        tip: 'Nốt đầu tiên nằm ở phách nhẹ (nhịp lấy đà) tạo đà nhẹ nhàng rơi vào phách mạnh ô nhịp sau.',
+        tip: 'Nốt đầu tiên nằm ở phách nhẹ (phách 2 — nhịp lấy đà) tạo đà rơi vào phách mạnh ô nhịp sau; ô cuối 1 phách bù đủ ô đầu thành 2 phách.',
         notes: [
           { note: 'G4', beats: 1, barAfter: true },
           { note: 'C5', beats: 1 }, { note: 'B4', beats: 1, barAfter: true },
           { note: 'A4', beats: 1 }, { note: 'G4', beats: 1, barAfter: true },
           { note: 'A4', beats: 1 }, { note: 'B4', beats: 1, barAfter: true },
-          { note: 'C5', beats: 2 }
+          { note: 'C5', beats: 1 }
         ]
       },
       {
@@ -161,10 +162,10 @@ window.SongDemos = (() => {
         instruments: ['keyboard', 'recorder'],
         tip: 'Sắc thái p–mf dịu êm, uyển chuyển như con thuyền lướt nhẹ trên vịnh Naples.',
         notes: [
-          { note: 'G4', beats: 1 }, { note: 'G4', beats: 1 }, { note: 'C5', beats: 1, barAfter: true },
-          { note: 'C5', beats: 1.5 }, { note: 'B4', beats: 0.5 }, { note: 'B4', beats: 1, barAfter: true },
-          { note: 'F4', beats: 1 }, { note: 'F4', beats: 1 }, { note: 'A4', beats: 1, barAfter: true },
-          { note: 'A4', beats: 1.5 }, { note: 'G4', beats: 0.5 }, { note: 'G4', beats: 1 }
+          { note: 'G4', beats: 1 }, { note: 'G4', beats: 1.5 }, { note: 'C5', beats: 0.5, barAfter: true },
+          { note: 'C5', beats: 1 }, { note: 'B4', beats: 2, barAfter: true },
+          { note: 'F4', beats: 1 }, { note: 'F4', beats: 1.5 }, { note: 'A4', beats: 0.5, barAfter: true },
+          { note: 'A4', beats: 1 }, { note: 'G4', beats: 2 }
         ]
       }
     ],
@@ -183,6 +184,36 @@ window.SongDemos = (() => {
           { note: 'G4', beats: 1 }, { note: 'E4', beats: 1, barAfter: true },
           { note: 'D4', beats: 1 }, { note: 'E4', beats: 1, barAfter: true },
           { note: 'G4', beats: 2 }
+        ]
+      },
+      {
+        id: 'd8-c3-nhip38',
+        unit: 'Chủ đề 3 · Nhịp 3/8',
+        title: 'Thực hành Nhịp 3/8 (3 phách móc đơn · Bài đọc nhạc số 2)',
+        meter: '3/8',
+        bpm: 120,
+        defaultMode: 'keyboard',
+        instruments: ['keyboard', 'recorder'],
+        tip: 'Mỗi ô nhịp có 3 phách móc đơn (♪): phách 1 mạnh, phách 2–3 nhẹ; nốt đen chấm dôi ngân trọn 3 phách móc đơn.',
+        notes: [
+          { note: 'G4', beats: 1 }, { note: 'E4', beats: 1 }, { note: 'C4', beats: 1, barAfter: true },
+          { note: 'D4', beats: 1 }, { note: 'F4', beats: 1 }, { note: 'A4', beats: 1, barAfter: true },
+          { note: 'G4', beats: 2 }, { note: 'E4', beats: 1, barAfter: true },
+          { note: 'C4', beats: 3 }
+        ]
+      },
+      {
+        id: 'd8-c5-nhip68',
+        unit: 'Chủ đề 5 · Nhịp 6/8',
+        title: 'Thực hành Nhịp 6/8 (2 nhóm 3 móc đơn · Bài đọc nhạc số 3)',
+        meter: '6/8',
+        bpm: 132,
+        defaultMode: 'keyboard',
+        instruments: ['keyboard', 'recorder'],
+        tip: 'Nhịp 6/8 gồm 6 phách móc đơn chia 2 chùm 3: phách 1 mạnh, phách 4 mạnh vừa, sắc thái dập dìu uyển chuyển.',
+        notes: [
+          { note: 'C4', beats: 1 }, { note: 'E4', beats: 1 }, { note: 'G4', beats: 1 }, { note: 'A4', beats: 1 }, { note: 'G4', beats: 1 }, { note: 'E4', beats: 1, barAfter: true },
+          { note: 'D4', beats: 2 }, { note: 'E4', beats: 1 }, { note: 'C4', beats: 3 }
         ]
       },
       {
@@ -209,7 +240,7 @@ window.SongDemos = (() => {
         bpm: 88,
         defaultMode: 'recorder',
         instruments: ['recorder', 'keyboard'],
-        tip: 'Nốt Pha₁ (F4) Baroque: bịt lỗ 0–1–2–3–4, mở lỗ 5, bịt lỗ 6–7. Nhấn nhẹ vào nốt đảo phách giữa ô nhịp.',
+        tip: 'Nốt Pha₁ (F4) Baroque: bịt lỗ 0–1–2–3–4, mở lỗ 5, bịt lỗ 6–7. Lắng nghe tiếng gõ phách 2 rơi đúng giữa nốt đen đảo phách!',
         notes: [
           { note: 'F4', beats: 0.5 }, { note: 'G4', beats: 1 }, { note: 'F4', beats: 0.5, barAfter: true },
           { note: 'E4', beats: 1 }, { note: 'F4', beats: 1, barAfter: true },
@@ -260,8 +291,8 @@ window.SongDemos = (() => {
         instruments: ['keyboard', 'recorder'],
         tip: 'Nghe sự chuyển màu sắc từ hợp âm trưởng (C, F, G) tươi sáng sang hợp âm thứ (Am) sâu lắng.',
         notes: [
-          { note: 'E4', beats: 1, chord: ['C4', 'E4', 'G4'] }, { note: 'G4', beats: 1 }, { note: 'A4', beats: 1, chord: ['A3', 'C4', 'E4'] }, { note: 'E4', beats: 1, barAfter: true },
-          { note: 'F4', beats: 1, chord: ['F4', 'A4', 'C5'] }, { note: 'A4', beats: 1 }, { note: 'G4', beats: 2, chord: ['G4', 'B4', 'D5'] }
+          { note: 'E4', beats: 1, chord: ['C4', 'E4', 'G4'], chordLabel: 'C' }, { note: 'G4', beats: 1 }, { note: 'A4', beats: 1, chord: ['A3', 'C4', 'E4'], chordLabel: 'Am' }, { note: 'E4', beats: 1, barAfter: true },
+          { note: 'F4', beats: 1, chord: ['F4', 'A4', 'C5'], chordLabel: 'F' }, { note: 'A4', beats: 1 }, { note: 'G4', beats: 2, chord: ['G4', 'B4', 'D5'], chordLabel: 'G' }
         ]
       }
     ]
@@ -329,7 +360,7 @@ window.SongDemos = (() => {
 
               <div style="margin-top:12px;display:flex;align-items:center;gap:12px;font-size:0.82rem;flex-wrap:wrap;">
                 <span>Tốc độ tập (BPM): <strong class="js-demo-bpm" style="color:#38bdf8;font-family:var(--font-mono)">${bpm}</strong></span>
-                <input type="range" min="56" max="144" value="${bpm}" class="js-demo-bpm-slider" style="flex:1;min-width:160px;" />
+                <input type="range" min="56" max="168" value="${bpm}" class="js-demo-bpm-slider" style="flex:1;min-width:160px;" />
               </div>
             </div>
           </article>
@@ -346,6 +377,7 @@ window.SongDemos = (() => {
         nowEl.textContent = `${n} (${window.MusicNotation.NOTE_VI[n] || ''})`;
         staffEl.innerHTML = window.MusicNotation.renderStaffSVG(current.notes, {
           timeSig: current.meter,
+          pickupBeats: current.pickupBeats || 0,
           showVi: true,
           showLatin: true,
           activeIndex: idx
@@ -433,12 +465,18 @@ window.SongDemos = (() => {
       mountEl.querySelector('.js-demo-play').addEventListener('click', () => {
         window.MusicAudio.stopAllScheduled();
         const timbre = mode === 'recorder' ? 'recorder' : 'piano';
-        const seq = current.notes.map((it, idx) => ({
-          ...it,
-          perc: withBeat ? (idx === 0 || (current.notes[idx - 1]?.barAfter) ? 'drum' : 'woodblock') : undefined,
-          accent: idx === 0 || !!current.notes[idx - 1]?.barAfter
-        }));
-        window.MusicAudio.playSequence(seq, bpm, timbre, (i) => updateVisual(i), () => updateVisual(-1));
+        window.MusicAudio.playSequence(
+          current.notes,
+          bpm,
+          timbre,
+          (i) => updateVisual(i),
+          () => updateVisual(-1),
+          {
+            metronome: withBeat
+              ? { meter: current.meter, pickupBeats: current.pickupBeats || 0 }
+              : null
+          }
+        );
       });
     }
 

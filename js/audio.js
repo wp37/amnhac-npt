@@ -4,11 +4,15 @@
  */
 window.MusicAudio = (() => {
   const NOTE_FREQS = {
-    'G3': 196.00, 'G#3': 207.65, 'A3': 220.00, 'A#3': 233.08, 'B3': 246.94,
-    'C4': 261.63, 'C#4': 277.18, 'D4': 293.66, 'D#4': 311.13,
-    'E4': 329.63, 'F4': 349.23, 'F#4': 369.99, 'G4': 392.00,
-    'G#4': 415.30, 'A4': 440.00, 'A#4': 466.16, 'B4': 493.88,
-    'C5': 523.25, 'C#5': 554.37, 'D5': 587.33, 'E5': 659.25, 'F5': 698.46, 'G5': 783.99
+    'C3': 130.81, 'C#3': 138.59, 'Db3': 138.59, 'D3': 146.83, 'D#3': 155.56, 'Eb3': 155.56,
+    'E3': 164.81, 'F3': 174.61, 'F#3': 185.00, 'Gb3': 185.00,
+    'G3': 196.00, 'G#3': 207.65, 'Ab3': 207.65, 'A3': 220.00, 'A#3': 233.08, 'Bb3': 233.08, 'B3': 246.94,
+    'C4': 261.63, 'C#4': 277.18, 'Db4': 277.18, 'D4': 293.66, 'D#4': 311.13, 'Eb4': 311.13,
+    'E4': 329.63, 'F4': 349.23, 'F#4': 369.99, 'Gb4': 369.99, 'G4': 392.00,
+    'G#4': 415.30, 'Ab4': 415.30, 'A4': 440.00, 'A#4': 466.16, 'Bb4': 466.16, 'B4': 493.88,
+    'C5': 523.25, 'C#5': 554.37, 'Db5': 554.37, 'D5': 587.33, 'D#5': 622.25, 'Eb5': 622.25,
+    'E5': 659.25, 'F5': 698.46, 'F#5': 739.99, 'Gb5': 739.99, 'G5': 783.99,
+    'G#5': 830.61, 'Ab5': 830.61, 'A5': 880.00, 'A#5': 932.33, 'Bb5': 932.33, 'B5': 987.77, 'C6': 1046.50
   };
 
   let ctx = null;
@@ -250,10 +254,23 @@ window.MusicAudio = (() => {
     playingVoices.clear();
   }
 
-  function playSequence(items, bpm = 96, timbre = 'piano', onStep, onDone) {
+  function getMeterBeatCount(meter = '2/4') {
+    const parts = String(meter).split('/');
+    const top = parseInt(parts[0], 10);
+    return Number.isFinite(top) && top > 0 ? top : 2;
+  }
+
+  function playMetronomeBeat(meter = '2/4', beatInBar = 1) {
+    const isStrong = beatInBar === 1;
+    const isMed = (meter === '4/4' && beatInBar === 3) || (meter === '6/8' && beatInBar === 4);
+    playPercussion(isStrong ? 'drum' : 'woodblock', isStrong || isMed);
+  }
+
+  function playSequence(items, bpm = 96, timbre = 'piano', onStep, onDone, options = {}) {
     stopAllScheduled();
     const beatMs = (60 / bpm) * 1000;
     let offsetMs = 0;
+    let totalBeats = 0;
 
     items.forEach((item, idx) => {
       const durBeats = item.beats || 1;
@@ -272,7 +289,24 @@ window.MusicAudio = (() => {
       }, offsetMs);
       scheduledTimers.push(timer);
       offsetMs += durMs;
+      totalBeats += durBeats;
     });
+
+    // Independent steady beat-aligned metronome (handles long notes, pickup bars, syncopation, 3/8, 6/8)
+    if (options && options.metronome) {
+      const meter = options.metronome.meter || '2/4';
+      const beatsPerBar = getMeterBeatCount(meter);
+      const pickupBeats = Number(options.metronome.pickupBeats) || 0;
+      const startOffset = pickupBeats > 0 ? (beatsPerBar - (pickupBeats % beatsPerBar)) % beatsPerBar : 0;
+      const beatCount = Math.floor(totalBeats - 1e-6) + 1;
+      for (let b = 0; b < beatCount; b++) {
+        const beatInBar = ((b + startOffset) % beatsPerBar) + 1;
+        const mTimer = setTimeout(() => {
+          playMetronomeBeat(meter, beatInBar);
+        }, b * beatMs);
+        scheduledTimers.push(mTimer);
+      }
+    }
 
     const endTimer = setTimeout(() => {
       if (onDone) onDone();
@@ -289,6 +323,7 @@ window.MusicAudio = (() => {
     playNoteOnce,
     playChord,
     playPercussion,
+    playMetronomeBeat,
     playSequence,
     stopAllScheduled
   };
