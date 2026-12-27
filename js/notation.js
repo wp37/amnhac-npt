@@ -103,26 +103,93 @@ window.MusicNotation = (() => {
     return svg;
   }
 
-  function renderRecorderSVG(noteInfo) {
-    const holes = noteInfo.holes || { thumb: true, h1: false, h2: false, h3: false };
+  // Thế bấm Sáo Recorder Soprano Baroque chuẩn SGK Âm nhạc 6-7-8-9 (KNTT)
+  const RECORDER_FINGERINGS = {
+    'C4': { vi: 'Đô₁ (C4)', holes: { thumb: true,  h1: true,  h2: true,  h3: true,  h4: true,  h5: true,  h6: true,  h7: true  } },
+    'D4': { vi: 'Rê₁ (D4)', holes: { thumb: true,  h1: true,  h2: true,  h3: true,  h4: true,  h5: true,  h6: true,  h7: false } },
+    'E4': { vi: 'Mi₁ (E4)', holes: { thumb: true,  h1: true,  h2: true,  h3: true,  h4: true,  h5: true,  h6: false, h7: false } },
+    'F4': { vi: 'Pha₁ (F4)', holes: { thumb: true, h1: true,  h2: true,  h3: true,  h4: true,  h5: false, h6: true,  h7: true  } },
+    'G4': { vi: 'Son (G4)', holes: { thumb: true,  h1: true,  h2: true,  h3: true,  h4: false, h5: false, h6: false, h7: false } },
+    'A4': { vi: 'La (A4)',  holes: { thumb: true,  h1: true,  h2: true,  h3: false, h4: false, h5: false, h6: false, h7: false } },
+    'B4': { vi: 'Si (B4)',  holes: { thumb: true,  h1: true,  h2: false, h3: false, h4: false, h5: false, h6: false, h7: false } },
+    'C5': { vi: 'Đô₂ (C5)', holes: { thumb: true,  h1: false, h2: true,  h3: false, h4: false, h5: false, h6: false, h7: false } },
+    'D5': { vi: 'Rê₂ (D5)', holes: { thumb: false, h1: false, h2: true,  h3: false, h4: false, h5: false, h6: false, h7: false } }
+  };
+
+  function renderRecorderSVG(noteOrInfo) {
+    const info = typeof noteOrInfo === 'string'
+      ? (RECORDER_FINGERINGS[noteOrInfo] || RECORDER_FINGERINGS.B4)
+      : noteOrInfo;
+    const holes = info.holes || { thumb: true, h1: false, h2: false, h3: false };
     const fill = (closed) => (closed ? '#0f172a' : '#f8fafc');
+    const stroke = (closed) => (closed ? '#38bdf8' : '#0f172a');
     return `
-      <svg viewBox="0 0 245 260" width="235" height="248" style="max-width:100%;height:auto;" role="img" aria-label="Sơ đồ thế bấm Sáo Recorder nốt ${noteInfo.vi}">
-        <rect x="80" y="14" width="32" height="232" rx="14" fill="#f5e6cc" stroke="#92400e" stroke-width="2"/>
-        <rect x="76" y="54" width="40" height="8" rx="3" fill="#d97706"/>
-        <rect x="76" y="176" width="40" height="8" rx="3" fill="#d97706"/>
-        <circle cx="42" cy="88" r="10" fill="${fill(holes.thumb)}" stroke="#0f172a" stroke-width="2"/>
-        <text x="42" y="112" text-anchor="middle" font-size="10.5" fill="#cbd5e1" font-weight="700">Lỗ 0 (Cái)</text>
-        <circle cx="96" cy="88" r="9.5" fill="${fill(holes.h1)}" stroke="#0f172a" stroke-width="2"/>
-        <text x="126" y="92" font-size="11.5" fill="#e2e8f0" font-weight="700">Lỗ 1 (Trỏ)</text>
-        <circle cx="96" cy="118" r="9.5" fill="${fill(holes.h2)}" stroke="#0f172a" stroke-width="2"/>
-        <text x="126" y="122" font-size="11.5" fill="#e2e8f0" font-weight="700">Lỗ 2 (Giữa)</text>
-        <circle cx="96" cy="148" r="9.5" fill="${fill(holes.h3)}" stroke="#0f172a" stroke-width="2"/>
-        <text x="126" y="152" font-size="11.5" fill="#e2e8f0" font-weight="700">Lỗ 3 (Áp út)</text>
-        <circle cx="96" cy="198" r="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
-        <circle cx="96" cy="218" r="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+      <svg viewBox="0 0 265 296" width="248" height="276" style="max-width:100%;height:auto;" role="img" aria-label="Sơ đồ thế bấm Sáo Recorder nốt ${info.vi}">
+        <rect x="82" y="12" width="32" height="272" rx="14" fill="#f5e6cc" stroke="#92400e" stroke-width="2"/>
+        <rect x="78" y="48" width="40" height="7" rx="3" fill="#d97706"/>
+        <rect x="78" y="162" width="40" height="7" rx="3" fill="#d97706"/>
+        <text x="128" y="64" font-size="10" fill="#94a3b8" font-weight="800">TAY TRÁI</text>
+        <circle cx="42" cy="82" r="9.5" fill="${fill(holes.thumb)}" stroke="${stroke(holes.thumb)}" stroke-width="2"/>
+        <text x="42" y="106" text-anchor="middle" font-size="10.5" fill="#cbd5e1" font-weight="700">Lỗ 0 (Cái)</text>
+        <circle cx="98" cy="82" r="8.5" fill="${fill(holes.h1)}" stroke="${stroke(holes.h1)}" stroke-width="2"/>
+        <text x="128" y="86" font-size="11" fill="#e2e8f0" font-weight="700">Lỗ 1 (Trỏ trái)</text>
+        <circle cx="98" cy="110" r="8.5" fill="${fill(holes.h2)}" stroke="${stroke(holes.h2)}" stroke-width="2"/>
+        <text x="128" y="114" font-size="11" fill="#e2e8f0" font-weight="700">Lỗ 2 (Giữa trái)</text>
+        <circle cx="98" cy="138" r="8.5" fill="${fill(holes.h3)}" stroke="${stroke(holes.h3)}" stroke-width="2"/>
+        <text x="128" y="142" font-size="11" fill="#e2e8f0" font-weight="700">Lỗ 3 (Áp út trái)</text>
+        <text x="128" y="182" font-size="10" fill="#94a3b8" font-weight="800">TAY PHẢI</text>
+        <circle cx="98" cy="196" r="8" fill="${fill(holes.h4)}" stroke="${stroke(holes.h4)}" stroke-width="2"/>
+        <text x="128" y="200" font-size="10.5" fill="#cbd5e1" font-weight="700">Lỗ 4 (Trỏ phải)</text>
+        <circle cx="98" cy="220" r="8" fill="${fill(holes.h5)}" stroke="${stroke(holes.h5)}" stroke-width="2"/>
+        <text x="128" y="224" font-size="10.5" fill="#cbd5e1" font-weight="700">Lỗ 5 (Giữa phải)</text>
+        <circle cx="98" cy="244" r="7.5" fill="${fill(holes.h6)}" stroke="${stroke(holes.h6)}" stroke-width="2"/>
+        <text x="128" y="248" font-size="10.5" fill="#cbd5e1" font-weight="700">Lỗ 6 (Áp út phải)</text>
+        <circle cx="98" cy="266" r="7" fill="${fill(holes.h7)}" stroke="${stroke(holes.h7)}" stroke-width="2"/>
+        <text x="128" y="270" font-size="10.5" fill="#cbd5e1" font-weight="700">Lỗ 7 (Út phải)</text>
       </svg>
     `;
+  }
+
+  function renderMiniKeyboardSVG(activeNote = '', showFingers = true) {
+    const whites = [
+      { note: 'C4', en: 'C', vi: 'Đô', f: '1' },
+      { note: 'D4', en: 'D', vi: 'Rê', f: '2' },
+      { note: 'E4', en: 'E', vi: 'Mi', f: '3' },
+      { note: 'F4', en: 'F', vi: 'Pha', f: '1' },
+      { note: 'G4', en: 'G', vi: 'Son', f: '2' },
+      { note: 'A4', en: 'A', vi: 'La', f: '3' },
+      { note: 'B4', en: 'B', vi: 'Si', f: '4' },
+      { note: 'C5', en: 'C₂', vi: 'Đô₂', f: '5' },
+      { note: 'D5', en: 'D₂', vi: 'Rê₂', f: '5' }
+    ];
+    const blacks = [
+      { note: 'C#4', idx: 0 }, { note: 'D#4', idx: 1 },
+      { note: 'F#4', idx: 3 }, { note: 'G#4', idx: 4 }, { note: 'A#4', idx: 5 },
+      { note: 'C#5', idx: 7 }
+    ];
+    const kw = 46;
+    const width = whites.length * kw + 12;
+    let svg = `<svg viewBox="0 0 ${width} 148" width="${width}" height="148" style="max-width:100%;height:auto;" role="img" aria-label="Bàn phím Kèn phím / Piano trực quan">`;
+    whites.forEach((k, i) => {
+      const x = 6 + i * kw;
+      const lit = activeNote === k.note;
+      svg += `<g class="demo-kbd-key" data-note="${k.note}" style="cursor:pointer;">`;
+      svg += `<rect x="${x}" y="6" width="${kw - 2}" height="134" rx="6" fill="${lit ? '#38bdf8' : '#f8fafc'}" stroke="#94a3b8" stroke-width="1.4"/>`;
+      svg += `<text x="${x + kw / 2 - 1}" y="104" text-anchor="middle" font-size="12" font-weight="800" fill="${lit ? '#0f172a' : '#1e293b'}">${k.en}</text>`;
+      svg += `<text x="${x + kw / 2 - 1}" y="120" text-anchor="middle" font-size="10" font-weight="700" fill="${lit ? '#0f172a' : '#475569'}">${k.vi}</text>`;
+      if (showFingers) {
+        svg += `<circle cx="${x + kw / 2 - 1}" cy="131" r="7.5" fill="${lit ? '#0f172a' : '#e2e8f0'}"/>`;
+        svg += `<text x="${x + kw / 2 - 1}" y="134.5" text-anchor="middle" font-size="9" font-weight="800" fill="${lit ? '#ffffff' : '#334155'}">${k.f}</text>`;
+      }
+      svg += `</g>`;
+    });
+    blacks.forEach(b => {
+      const x = 6 + (b.idx + 1) * kw - 14;
+      const lit = activeNote === b.note;
+      svg += `<rect class="demo-kbd-key" data-note="${b.note}" x="${x}" y="6" width="26" height="78" rx="4" fill="${lit ? '#0284c7' : '#0f172a'}" stroke="#020617" style="cursor:pointer;"/>`;
+    });
+    svg += `</svg>`;
+    return svg;
   }
 
   function renderConductingSVG(meter = '2/4', activeBeat = 0) {
@@ -181,5 +248,5 @@ window.MusicNotation = (() => {
     `;
   }
 
-  return { renderStaffSVG, renderRecorderSVG, renderConductingSVG, NOTE_VI };
+  return { renderStaffSVG, renderRecorderSVG, renderMiniKeyboardSVG, renderConductingSVG, RECORDER_FINGERINGS, NOTE_VI };
 })();

@@ -97,10 +97,26 @@
             <p>${meta.description}</p>
           </div>
           <div class="hero-quick-actions">
-            <button type="button" class="hero-cta-btn solid js-hero-fc">🃏 Flashcard 3D Lớp ${state.grade}</button>
+            <button type="button" class="hero-cta-btn solid js-hero-demos">🎶 Đàn &amp; Sáo Demo SGK</button>
+            <button type="button" class="hero-cta-btn js-hero-fc">🃏 Flashcard 3D</button>
             <button type="button" class="hero-cta-btn js-hero-quiz">📝 Quiz Lớp ${state.grade}</button>
             <button type="button" class="hero-cta-btn js-hero-lab">🎹 Phòng Lab</button>
           </div>
+        </div>
+      </section>
+
+      <!-- Thẻ riêng nổi bật: Kho Đàn & Sáo Demo theo bài SGK -->
+      <section class="term-section" style="margin-bottom:24px;">
+        <div class="bento-card ready js-hero-demos" style="cursor:pointer;flex-direction:row;align-items:center;gap:16px;flex-wrap:wrap;border-color:var(--grade-accent);background:linear-gradient(95deg,#ffffff 0%,var(--grade-tint) 100%);">
+          <div style="flex:1;min-width:240px;">
+            <div class="pill-group" style="margin-bottom:6px;">
+              <span class="code-pill">🎶 Thẻ chuyên biệt · Lớp ${state.grade} KNTT</span>
+              <span class="ready-pill"><span class="ready-dot"></span> ${(window.SongDemos?.DEMOS_BY_GRADE[state.grade] || []).length} bài thực hành có sẵn</span>
+            </div>
+            <h3 class="card-title" style="font-size:1.1rem;">Kho Đàn Kèn Phím, Sáo Recorder &amp; Nhịp Demo Theo Bài SGK Lớp ${state.grade}</h3>
+            <p class="card-pages" style="margin:4px 0 0;">Chạy đồng bộ Khuông nhạc SVG ↔ Sơ đồ 8 lỗ Sáo Recorder ↔ Phím đàn có số ngón 1–5 + Gõ nhịp (2/4, 3/4, 4/4) &amp; chỉnh tốc độ BPM.</p>
+          </div>
+          <button type="button" class="btn-enter" style="padding:10px 18px;font-size:0.84rem;">Mở Kho Đàn &amp; Sáo Demo ›</button>
         </div>
       </section>
 
@@ -140,6 +156,7 @@
       </section>
     `;
 
+    mainEl.querySelectorAll('.js-hero-demos').forEach(el => el.addEventListener('click', () => openDemos(state.grade)));
     mainEl.querySelector('.js-hero-fc')?.addEventListener('click', () => openFlashcards(state.grade));
     mainEl.querySelector('.js-hero-quiz')?.addEventListener('click', () => openGradeQuiz(state.grade));
     mainEl.querySelector('.js-hero-lab')?.addEventListener('click', () => openLab('piano'));
@@ -244,6 +261,13 @@
     activeLabTab = tab;
     Studio.renderFullLab(mainEl, registerCleanup, tab);
     mainEl.querySelector('.js-lab-back')?.addEventListener('click', renderGridView);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openDemos(grade = state.grade) {
+    runCleanup();
+    viewMode = 'demos';
+    window.SongDemos.renderDemoHub(mainEl, grade, registerCleanup, renderGridView);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -744,6 +768,7 @@
     });
 
     document.getElementById('homeBtn').addEventListener('click', renderGridView);
+    document.getElementById('openDemosBtn')?.addEventListener('click', () => openDemos(state.grade));
     document.getElementById('openLabBtn').addEventListener('click', () => openLab('piano'));
     document.getElementById('upcomingOpenLabBtn').addEventListener('click', () => {
       document.getElementById('upcomingModal').classList.add('hidden');
@@ -798,7 +823,9 @@
       saveState();
     }
 
-    if (modeParam === 'flashcard') {
+    if (modeParam === 'demos') {
+      openDemos(state.grade);
+    } else if (modeParam === 'flashcard') {
       openFlashcards(state.grade);
     } else if (modeParam === 'quiz') {
       openGradeQuiz(state.grade);
