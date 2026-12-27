@@ -1507,3 +1507,14 @@ html[data-theme="dark"] .demo-feature { background: linear-gradient(95deg,#101c2
 html[data-theme="dark"] .site-footer { background: #0a1522; }
 body, .main-nav, .bento-card, .unit-card, .lesson-content { transition: background-color .45s ease, color .45s ease, border-color .45s ease; }
 @media (max-width: 640px) { .workspace-grid > * { min-width: 0; } .lesson-nav-title, .lesson-nav-kicker { white-space: normal; } }
+/* Chế độ tối: khung bài học, nhãn màu theo khối, chân trang, menu khối, hộp nhập */
+html[data-theme="dark"] body[data-grade] { --grade-soft: rgba(16,185,129,.2); --grade-dark: #6ee7b7; }
+html[data-theme="dark"] body[data-grade="7"] { --grade-soft: rgba(96,165,250,.22); --grade-dark: #93c5fd; }
+html[data-theme="dark"] body[data-grade="8"] { --grade-soft: rgba(251,191,36,.2); --grade-dark: #fcd34d; }
+html[data-theme="dark"] body[data-grade="9"] { --grade-soft: rgba(251,113,133,.22); --grade-dark: #fda4af; }
+html[data-theme="dark"] .lesson-stage { background: rgba(18,32,48,.82); border-color: rgba(148,197,255,.18); }
+html[data-theme="dark"] :is(.stage-title,.footer-brand,.fc-term) { color: #e8f1f8; }
+html[data-theme="dark"] :is(.stage-lead,.site-footer p,.mobile-grade-item:not(.active),.form-field) { color: #c3d2e0; }
+html[data-theme="dark"] .lesson-nav-kicker { color: #9fb3c8; }
+html[data-theme="dark"] .form-field input { background: #0b1623; color: #e8f1f8; border-color: rgba(148,197,255,.3); }
+html[data-theme="dark"] .fc-progress-row, html[data-theme="dark"] .fc-progress-row * { color: #c3d2e0; }
